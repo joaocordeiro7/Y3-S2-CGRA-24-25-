@@ -1,10 +1,10 @@
 # CG 2024/2025
 
-## Group T0xG0y
+## Group T11G11
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| João Cordeiro    | 202205682 | up202205682@up.pt  |
+| Gonçalo Barroso  | 202207832 | up202207832@up.pt  |
 
 ----
 
