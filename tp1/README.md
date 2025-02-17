@@ -4,9 +4,8 @@
 
 ## TP 1 Notes
 
-(add your main observations/remarks about your experiments here, in a bulleted list, and remove this line. Some examples below)
+- Before any exercise, we observed the GUI result of the template given to us, we were able to adjust the scale of the given square and turn display of the Axis on or off.
 
-- In exercise 1 we observed X
-- In exercise 2 we had difficulties in Y
+![Screenshot 1](screenshots/cg-t11g11-tp1-1.png)
 
-![Screenshot 1](screenshots/cg-t0xgxx-tp1-n.png)
+-   
