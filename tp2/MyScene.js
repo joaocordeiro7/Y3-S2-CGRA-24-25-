@@ -44,6 +44,12 @@ export class MyScene extends CGFscene {
     this.triangle3 = new MyTriangle(this);
     this.displayTriangle3 = true;
 
+    this.triangle4 = new MyTriangleSmall(this);
+    this.displayTriangle4 = true;
+
+    this.triangle5 = new MyTriangle(this);
+    this.displayTriangle5 = true;
+
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -128,6 +134,15 @@ export class MyScene extends CGFscene {
     if (this.displayTriangle3) this.triangle3.display();
     this.popMatrix();
 
+    this.pushMatrix();
+    this.translate(0.5, -1.75, 0);
+    if (this.displayTriangle4) this.triangle4.display();
+    this.popMatrix();
 
+    this.pushMatrix();
+    if (this.displayTriangle5) this.triangle5.display();
+    this.scale(0.5, 0.5, 0.5);
+    this.rotate(Math.PI, 0, 0, 1);
+    this.popMatrix();
   }
 }
