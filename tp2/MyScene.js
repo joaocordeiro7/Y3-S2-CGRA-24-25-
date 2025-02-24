@@ -44,6 +44,9 @@ export class MyScene extends CGFscene {
     this.triangle3 = new MyTriangle(this);
     this.displayTriangle3 = true;
 
+    this.parallelogram = new MyParallelogram(this);
+    this.displayParallelogram = true;
+
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -106,11 +109,12 @@ export class MyScene extends CGFscene {
     ];
 
     this.multMatrix(sca);
-        
+    
+    // ---- BEGIN Primitive drawing section
+
     this.pushMatrix();
     this.translate(-1.5, 3, 0);
     if (this.displayDiamond) this.diamond.display();
-
     this.translate(0.75, -1.75, 0);
     if (this.displayTriangle1) this.triangle1.display();
     this.popMatrix();
@@ -128,6 +132,14 @@ export class MyScene extends CGFscene {
     if (this.displayTriangle3) this.triangle3.display();
     this.popMatrix();
 
-
+    this.pushMatrix();
+    this.scale(0.75, 0.75, 0.75);
+    this.rotate(Math.PI, 1, 0, 0);
+    this.rotate(-3*Math.PI/4, 0, 0, 1);
+    this.translate(2.5, -0.8, 0);
+    if(this.displayParallelogram) this.parallelogram.display();
+    this.popMatrix();
+    
+    // ---- END Primitive drawing section
   }
 }
