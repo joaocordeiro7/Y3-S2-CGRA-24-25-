@@ -33,16 +33,17 @@ export class MyScene extends CGFscene {
     this.displayDiamond = true;
 
     this.parallelogram = new MyParallelogram(this);
-    this.displayParallelogram = false;
+    this.displayParallelogram = true;
 
-    this.triangle = new MyTriangle(this);
-    this.displayTriangle = false;
+    this.triangle1 = new MyTriangle(this);
+    this.displayTriangle1 = true;
 
-    this.triangleSmall = new MyTriangleSmall(this);
-    this.displayTriangleSmall = false;
+    this.triangle2 = new MyTriangle(this);
+    this.displayTriangle2 = true;
 
-    this.triangleBig = new MyTriangleBig(this);
-    this.displayTriangleBig = false;
+    this.triangle3 = new MyTriangle(this);
+    this.displayTriangle3 = true;
+
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -105,16 +106,28 @@ export class MyScene extends CGFscene {
     ];
 
     this.multMatrix(sca);
-
-    // ---- BEGIN Primitive drawing section
-
+        
+    this.pushMatrix();
+    this.translate(-1.5, 3, 0);
     if (this.displayDiamond) this.diamond.display();
-    if (this.displayParallelogram) this.parallelogram.display();
-    if (this.displayTriangle) this.triangle.display();
-    if (this.displayTriangleSmall) this.triangleSmall.display();
-    if (this.displayTriangleBig) this.triangleBig.display();
 
-    // ---- END Primitive drawing section
+    this.translate(0.75, -1.75, 0);
+    if (this.displayTriangle1) this.triangle1.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.rotate(- Math.PI / 2, 0, 0, 1);
+    this.translate(0.75, 0.5, 0);
+    if (this.displayTriangle2) this.triangle2.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.scale(0.5, 0.5, 0.5);
+    this.rotate(- 3*Math.PI /4, 0, 0, 1);
+    this.translate(-2.75, 2.05, 0);
+    if (this.displayTriangle3) this.triangle3.display();
+    this.popMatrix();
+
 
   }
 }
