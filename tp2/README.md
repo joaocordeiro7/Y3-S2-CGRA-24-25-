@@ -14,3 +14,8 @@
 
 ![Screenshot 2](screenshots/cg-t11g11-tp2-2.png)
 
+- In exercise 3, we made a class called MyUnitCubeQuad made of 6 displays of a unit square created before called MyQuad
+
+- After doing this, we replaced the whole cube used as a base in tp2-2 with the new Unit Cube
+
+![Screenshot 3](screenshots/cg-t11g11-tp2-3.png)
