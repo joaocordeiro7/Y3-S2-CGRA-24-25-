@@ -6,6 +6,7 @@ import { MyTriangleSmall } from "./MyTriangleSmall.js";
 import { MyTriangleBig } from "./MyTriangleBig.js";
 import { MyTangram } from "./MyTangram.js";
 import { CGFappearance } from "../lib/CGF.js"; 
+import { MyUnitCube } from "./MyUnitCube.js";
 
 /**
  * MyScene
@@ -32,6 +33,12 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this);
     this.tangram = new MyTangram(this);
+    this.displayTangram = true;
+
+    this.unitCube = new MyUnitCube(this);
+    this.materialCube = new CGFappearance(this);
+    this.materialCube.setDiffuse(0.0, 0.0, 0.5, 1.0);
+    this.displayUnitCube = true;
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -96,10 +103,21 @@ export class MyScene extends CGFscene {
     this.multMatrix(sca);
     
     // ---- BEGIN Primitive drawing section
+    this.pushMatrix();
+    this.rotate(-Math.PI/2,1,0,0)
+    this.translate(4, -4.72, 0);
 
     this.pushMatrix();
-    this.tangram.display();
+    if (this.displayTangram) this.tangram.display();
     this.popMatrix();
 
+    this.materialCube.apply();
+    this.pushMatrix();
+    this.translate(0, 0.7, -0.6);
+    this.scale(8, 8, 1);
+    if (this.displayUnitCube) this.unitCube.display();
+    this.popMatrix();
+
+    this.popMatrix();
   }
 }
