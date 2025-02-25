@@ -4,7 +4,7 @@ import { MyParallelogram } from "./MyParallelogram.js";
 import { MyTriangle } from "./MyTriangle.js";
 import { MyTriangleSmall } from "./MyTriangleSmall.js";
 import { MyTriangleBig } from "./MyTriangleBig.js";
-
+import { MyTangram } from "./MyTangram.js";
 import { CGFappearance } from "../lib/CGF.js"; 
 
 /**
@@ -31,38 +31,7 @@ export class MyScene extends CGFscene {
 
     //Initialize scene objects
     this.axis = new CGFaxis(this);
-    this.diamond = new MyDiamond(this);
-    this.displayDiamond = true;
-
-    this.parallelogram = new MyParallelogram(this);
-    this.displayParallelogram = true;
-    this.materialParallelogram = new CGFappearance(this);
-    this.materialParallelogram.setDiffuse(1, 0.97, 0, 1);  
-
-    this.triangle1 = new MyTriangle(this);
-    this.displayTriangle1 = true;
-    this.materialTriangle1 = new CGFappearance(this);
-    this.materialTriangle1.setDiffuse(1, 0.65, 0, 1);
-
-    this.triangle2 = new MyTriangle(this);
-    this.displayTriangle2 = true;
-
-    this.triangle3 = new MyTriangle(this);
-    this.displayTriangle3 = true;
-    this.materialTriangle3 = new CGFappearance(this);
-    this.materialTriangle3.setDiffuse(0.67, 0.17, 0.82, 1);
-
-    this.triangle4 = new MyTriangleSmall(this);
-    this.displayTriangle4 = true;
-    this.materialTriangle4 = new CGFappearance(this);
-    this.materialTriangle4.setDiffuse(1, 0.5, 0.9, 1);    
-
-    this.triangle5 = new MyTriangle(this);
-    this.displayTriangle5 = true;
-    this.materialTriangle5 = new CGFappearance(this);
-    this.materialTriangle5.setDiffuse(1, 0, 0, 1);
-    
-
+    this.tangram = new MyTangram(this);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -129,50 +98,7 @@ export class MyScene extends CGFscene {
     // ---- BEGIN Primitive drawing section
 
     this.pushMatrix();
-    this.translate(-1.5, 3, 0);
-    if (this.displayDiamond) this.diamond.display();
-    this.popMatrix();
-    
-    this.pushMatrix();
-    this.translate(-0.75, 1.25, 0);
-    if (this.displayTriangle1) this.triangle1.display();
-    this.popMatrix();
-
-    this.pushMatrix();
-    this.rotate(- Math.PI / 2, 0, 0, 1);
-    this.translate(0.75, 0.5, 0);
-    if (this.displayTriangle2) this.triangle2.display();
-    this.popMatrix();
-
-    this.pushMatrix();
-    this.materialTriangle3.apply();
-    this.scale(0.5, 0.5, 0.5);
-    this.rotate(- 3*Math.PI /4, 0, 0, 1);
-    this.translate(-2.75, 2.05, 0);
-    if (this.displayTriangle3) this.triangle3.display();
-    this.popMatrix();
-
-    this.pushMatrix();
-    this.materialParallelogram.apply();
-    this.scale(0.75, 0.75, 0.75);
-    this.rotate(Math.PI, 1, 0, 0);
-    this.rotate(-3*Math.PI/4, 0, 0, 1);
-    this.translate(2.5, -0.8, 0);
-    if(this.displayParallelogram) this.parallelogram.display();
-    this.popMatrix();
-    
-    this.pushMatrix();
-    this.materialTriangle4.apply();
-    this.translate(0.5, -1.75, 0);
-    if (this.displayTriangle4) this.triangle4.display();
-    this.popMatrix();
-
-    this.pushMatrix();
-    this.materialTriangle5.apply();
-    this.translate(1.75, -2,0);
-    this.rotate(Math.PI, 0, 0, 1);
-    this.scale(0.5, 0.5, 0.5);
-    if (this.displayTriangle5) this.triangle5.display();
+    this.tangram.display();
     this.popMatrix();
 
   }

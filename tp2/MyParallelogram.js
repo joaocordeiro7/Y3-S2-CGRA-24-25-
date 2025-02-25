@@ -24,7 +24,7 @@ export class MyParallelogram extends CGFobject {
             3, 1, 2,
             
             0, 1, 2,
-            2, 1, 3
+            1, 3, 2
         ];
 
         //The defined indices (and corresponding vertices)
