@@ -1,4 +1,5 @@
 import {CGFobject} from '../lib/CGF.js';
+
 /**
  * MyUnitCube
  * @constructor
@@ -12,48 +13,52 @@ export class MyUnitCube extends CGFobject {
     
     initBuffers() {
         this.vertices = [
-            0.5, 0.5, 0.5,
-            -0.5, 0.5, 0.5,
-            0.5, 0.5, -0.5,
-            -0.5, 0.5, -0.5,
-            0.5, -0.5, 0.5,
-            -0.5, -0.5, 0.5,
-            0.5, -0.5, -0.5,
-            -0.5, -0.5, -0.5
+            // Face +Z (frente)
+            0.5, 0.5, 0.5,   -0.5, 0.5, 0.5,   0.5, -0.5, 0.5,  -0.5, -0.5, 0.5,
+            // Face -Z (trás)
+            0.5, 0.5, -0.5,  -0.5, 0.5, -0.5,  0.5, -0.5, -0.5, -0.5, -0.5, -0.5,
+            // Face +X (direita)
+            0.5, 0.5, 0.5,    0.5, -0.5, 0.5,   0.5, 0.5, -0.5,   0.5, -0.5, -0.5,
+            // Face -X (esquerda)
+            -0.5, 0.5, 0.5,  -0.5, -0.5, 0.5,  -0.5, 0.5, -0.5,  -0.5, -0.5, -0.5,
+            // Face +Y (cima)
+            0.5, 0.5, 0.5,    0.5, 0.5, -0.5,   -0.5, 0.5, 0.5,  -0.5, 0.5, -0.5,
+            // Face -Y (baixo)
+            0.5, -0.5, 0.5,   0.5, -0.5, -0.5,  -0.5, -0.5, 0.5, -0.5, -0.5, -0.5,
         ];
 
-        //Counter-clockwise reference of vertices
         this.indices = [
-            //face 1
-            0, 2 ,1,
-            2, 3, 1,
-
-            //face 2
-            4, 5, 6,
-            7, 6, 5,
-
-            //face 3
-            0, 1, 4,
-            5, 4, 1,
-
-            //face 4
-            4, 6, 0,
-            2, 0, 6,
-
-            //face 5
-            2, 6, 3,
-            7, 3, 6,
-
-            //face 6
-            1, 3, 5,
-            7, 5, 3
+            // Face +Z (frente)
+            0, 1, 2,   1, 3, 2,
+            // Face -Z (trás)
+            4, 6, 5,   5, 6, 7,
+            // Face +X (direita)
+            8, 9, 10,  9, 11, 10,
+            // Face -X (esquerda)
+            12, 14, 13,  13, 14, 15,
+            // Face +Y (cima)
+            16, 17, 18,  17, 19, 18,
+            // Face -Y (baixo)
+            20, 22, 21,  21, 22, 23
         ];
 
-        //The defined indices (and corresponding vertices)
-        //will be read in groups of three to draw triangles
+        this.normals = [
+            // Face +Z (0, 0, 1)
+            0, 0, 1,   0, 0, 1,   0, 0, 1,   0, 0, 1,
+            // Face -Z (0, 0, -1)
+            0, 0, -1,  0, 0, -1,  0, 0, -1,  0, 0, -1,
+            // Face +X (1, 0, 0)
+            1, 0, 0,   1, 0, 0,   1, 0, 0,   1, 0, 0,
+            // Face -X (-1, 0, 0)
+            -1, 0, 0,  -1, 0, 0,  -1, 0, 0,  -1, 0, 0,
+            // Face +Y (0, 1, 0)
+            0, 1, 0,   0, 1, 0,   0, 1, 0,   0, 1, 0,
+            // Face -Y (0, -1, 0)
+            0, -1, 0,  0, -1, 0,  0, -1, 0,  0, -1, 0
+        ];
+
         this.primitiveType = this.scene.gl.TRIANGLES;
         
         this.initGLBuffers();
     }
 }
-

@@ -94,4 +94,14 @@ export class MyTangram extends CGFobject {
         this.triangle5.display();
         this.scene.popMatrix();
       }
-    }   
+
+      initBuffers() {
+        this.initGLBuffers();
+        this.initNormalVizBuffers();
+      }
+
+      updateBuffers() {
+        this.initBuffers();
+      }
+
+  }   
