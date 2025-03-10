@@ -18,24 +18,38 @@ export class MyTangram extends CGFobject {
 
       this.materialDiamond = new CGFappearance(scene);
       this.materialDiamond.setDiffuse(0, 1, 0, 1); 
+      this.materialDiamond.setSpecular(0, 1, 0, 1);
+      this.materialDiamond.setShininess(50);
   
       this.materialParallelogram = new CGFappearance(scene);
-      this.materialParallelogram.setDiffuse(1, 0.97, 0, 1); 
+      this.materialParallelogram.setDiffuse(1, 0.97, 0, 1);
+      this.materialParallelogram.setSpecular(1, 0.97, 0, 1);
+      this.materialParallelogram.setShininess(50);
   
       this.materialTriangle1 = new CGFappearance(scene);
       this.materialTriangle1.setDiffuse(1, 0.65, 0, 1); 
+      this.materialTriangle1.setSpecular(1, 0.65, 0, 1);
+      this.materialTriangle1.setShininess(50);
   
       this.materialTriangle2 = new CGFappearance(scene);
       this.materialTriangle2.setDiffuse(0, 0.77, 1, 1); 
+      this.materialTriangle2.setSpecular(0, 0.77, 1, 1);
+      this.materialTriangle2.setShininess(50);
   
       this.materialTriangle3 = new CGFappearance(scene);
       this.materialTriangle3.setDiffuse(0.67, 0.17, 0.82, 1); 
+      this.materialTriangle3.setSpecular(0.67, 0.17, 0.82,1);
+      this.materialTriangle3.setShininess(50);
   
       this.materialTriangle4 = new CGFappearance(scene);
       this.materialTriangle4.setDiffuse(1, 0.5, 0.9, 1); 
+      this.materialTriangle4.setSpecular(1, 0.5, 0.9, 1);
+      this.materialTriangle4.setShininess(50);
   
       this.materialTriangle5 = new CGFappearance(scene);
       this.materialTriangle5.setDiffuse(1, 0, 0, 1); 
+      this.materialTriangle5.setSpecular(1, 0, 0, 1);
+      this.materialTriangle5.setShininess(50);
     }
 
     display() {
