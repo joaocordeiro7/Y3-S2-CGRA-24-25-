@@ -176,6 +176,11 @@ export class MyScene extends CGFscene {
             this.objects[this.selectedObject].enableNormalViz();
         else
             this.objects[this.selectedObject].disableNormalViz();
+
+        if (this.displayNormals)
+            this.tangram.enableNormalViz();
+        else
+            this.tangram.disableNormalViz();
         
         this.objects[this.selectedObject].display();
         this.popMatrix();

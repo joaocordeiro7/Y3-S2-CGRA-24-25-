@@ -95,13 +95,23 @@ export class MyTangram extends CGFobject {
         this.scene.popMatrix();
       }
 
-      initBuffers() {
-        this.initGLBuffers();
-        this.initNormalVizBuffers();
-      }
-
-      updateBuffers() {
-        this.initBuffers();
-      }
-
+      enableNormalViz() {
+        this.diamond.enableNormalViz();
+        this.parallelogram.enableNormalViz();
+        this.triangle1.enableNormalViz();
+        this.triangle2.enableNormalViz();
+        this.triangle3.enableNormalViz();
+        this.triangle4.enableNormalViz();
+        this.triangle5.enableNormalViz();
+    }
+    
+    disableNormalViz() {
+        this.diamond.disableNormalViz();
+        this.parallelogram.disableNormalViz();
+        this.triangle1.disableNormalViz();
+        this.triangle2.disableNormalViz();
+        this.triangle3.disableNormalViz();
+        this.triangle4.disableNormalViz();
+        this.triangle5.disableNormalViz();
+    }
   }   
