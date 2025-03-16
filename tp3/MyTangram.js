@@ -16,10 +16,7 @@ export class MyTangram extends CGFobject {
       this.triangle4 = new MyTriangleSmall(scene);
       this.triangle5 = new MyTriangle(scene);
 
-      this.materialDiamond = new CGFappearance(scene);
-      this.materialDiamond.setDiffuse(0, 1, 0, 1); 
-      this.materialDiamond.setSpecular(1,1,1,1);
-      this.materialDiamond.setShininess(100);
+      this.materialCustom = scene.customMaterial;
   
       this.materialParallelogram = new CGFappearance(scene);
       this.materialParallelogram.setDiffuse(1, 0.97, 0, 1);
@@ -61,7 +58,7 @@ export class MyTangram extends CGFobject {
           -1.5, 3, 0, 1
         ];
         this.scene.multMatrix(translateDiamond);
-        this.materialDiamond.apply();
+        this.materialCustom.apply();
         this.diamond.display();
         this.scene.popMatrix();
     
