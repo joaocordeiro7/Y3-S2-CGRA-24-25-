@@ -1,5 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyQuad } from "./MyQuad.js";
+import { MyTangram } from "./MyTangram.js";
 
 /**
  * MyScene
@@ -27,6 +28,10 @@ export class MyScene extends CGFscene {
         //Initialize scene objects
         this.axis = new CGFaxis(this);
         this.quad = new MyQuad(this);
+        this.displayQuad = false;
+
+        this.tangram = new MyTangram(this);
+        this.displayTangram = true;
 
         //------ Applied Material
         this.quadMaterial = new CGFappearance(this);
@@ -124,8 +129,13 @@ export class MyScene extends CGFscene {
         
         // this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.NEAREST);
 
-        this.quad.display();
+        if(this.displayQuad == true){
+            this.quad.display();
+        }
 
+        if(this.displayTangram == true){
+            this.tangram.display();
+        }
         // ---- END Primitive drawing section
     }
 }
