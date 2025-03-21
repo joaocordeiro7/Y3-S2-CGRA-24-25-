@@ -37,6 +37,7 @@ export class MyScene extends CGFscene {
         this.textureMineTop = new CGFtexture(this, 'images/mineTop.png');
         this.textureMineSide = new CGFtexture(this, 'images/mineSide.png');
         this.textureMineBottom = new CGFtexture(this, 'images/mineBottom.png');
+        
 
         this.mineCube = new MyUnitCubeQuad(this, this.textureMineTop, this.textureMineSide, this.textureMineSide, this.textureMineSide, this.textureMineSide, this.textureMineBottom);
         this.displayCube = true;
