@@ -27,17 +27,17 @@ export class MyTangram extends CGFobject {
       this.materialParallelogram.setShininess(100);
   
       this.materialTriangle1 = new CGFappearance(scene);
-      this.materialTriangle1.setDiffuse(1, 0.65, 0, 1); 
+      this.materialTriangle1.setDiffuse(1, 1, 1, 1); 
       this.materialTriangle1.setSpecular(1,1,1,1);
       this.materialTriangle1.setShininess(100);
   
       this.materialTriangle2 = new CGFappearance(scene);
-      this.materialTriangle2.setDiffuse(0, 0.77, 1, 1); 
+      this.materialTriangle2.setDiffuse(1, 1, 1, 1); 
       this.materialTriangle2.setSpecular(1,1,1,1);
       this.materialTriangle2.setShininess(100);
   
       this.materialTriangle3 = new CGFappearance(scene);
-      this.materialTriangle3.setDiffuse(0.67, 0.17, 0.82, 1); 
+      this.materialTriangle3.setDiffuse(1, 1, 1, 1); 
       this.materialTriangle3.setSpecular(1,1,1,1);
       this.materialTriangle3.setShininess(100);
   
@@ -62,6 +62,62 @@ export class MyTangram extends CGFobject {
 
     loadTriangle4Texture(texture) {
         this.materialTriangle4.loadTexture(texture);
+    }
+
+    loadTriangle1Texture(texture) {
+        this.triangle1.updateTexCoords([
+            1, 0,
+            0.5, 0.5,
+            1, 1,
+
+            1, 0,
+            0.5, 0.5,
+            1, 1
+          ]
+        )
+        this.materialTriangle1.loadTexture(texture);
+    }
+
+    loadTriangle2Texture(texture) {
+        this.triangle2.updateTexCoords([
+            0, 0,
+            0.5, 0.5,
+            1, 0,
+
+            0, 0,
+            0.5, 0.5,
+            1, 0
+          ]
+        )
+        this.materialTriangle2.loadTexture(texture);
+    }
+
+    loadTriangle3Texture(texture) {
+        this.triangle3.updateTexCoords([
+            0, 0.5,
+            0.25, 0.25,
+            0, 0,
+
+            0, 0.5,
+            0.25, 0.25,
+            0, 0            
+          ]
+        )
+        this.materialTriangle3.loadTexture(texture);
+    }
+
+    loadTriangle5Texture(texture) {
+        this.triangle5.updateTexCoords([
+            0.75, 0.75,
+            0.5, 0.5,
+            0.25, 0.75,
+
+            0.75, 0.75,
+            0.5, 0.5,
+            0.25, 0.75
+          ]
+        )
+        this.materialTriangle5.loadTexture(texture);
     }
 
     display() {
