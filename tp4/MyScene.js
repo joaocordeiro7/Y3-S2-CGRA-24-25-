@@ -40,6 +40,8 @@ export class MyScene extends CGFscene {
         this.quadMaterial.setSpecular(0.1, 0.1, 0.1, 1);
         this.quadMaterial.setShininess(10.0);
         this.quadMaterial.loadTexture('images/default.png');
+        this.tangram.loadDiamondTexture('images/tangram.png');
+        this.tangram.loadParallelogramTexture('images/tangram.png');
         this.quadMaterial.setTextureWrap('REPEAT', 'REPEAT');
         //------
 

@@ -17,12 +17,12 @@ export class MyTangram extends CGFobject {
       this.triangle5 = new MyTriangle(scene);
 
       this.materialDiamond = new CGFappearance(scene);
-      this.materialDiamond.setDiffuse(0, 1, 0, 1);
+      this.materialDiamond.setDiffuse(1, 1, 1, 1);
       this.materialDiamond.setSpecular(1,1,1,1);
       this.materialDiamond.setShininess(100);
   
       this.materialParallelogram = new CGFappearance(scene);
-      this.materialParallelogram.setDiffuse(1, 0.97, 0, 1);
+      this.materialParallelogram.setDiffuse(1, 1, 1, 1);
       this.materialParallelogram.setSpecular(1,1,1,1);
       this.materialParallelogram.setShininess(100);
   
@@ -50,6 +50,14 @@ export class MyTangram extends CGFobject {
       this.materialTriangle5.setDiffuse(1, 0, 0, 1); 
       this.materialTriangle5.setSpecular(1,1,1,1);
       this.materialTriangle5.setShininess(100);
+    }
+
+    loadDiamondTexture(texture) {
+        this.materialDiamond.loadTexture(texture);
+    }
+
+    loadParallelogramTexture(texture) {
+        this.materialParallelogram.loadTexture(texture);
     }
 
     display() {
@@ -128,4 +136,4 @@ export class MyTangram extends CGFobject {
         this.triangle4.disableNormalViz();
         this.triangle5.disableNormalViz();
     }
-  }   
+  }
