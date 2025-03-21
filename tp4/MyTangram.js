@@ -42,7 +42,7 @@ export class MyTangram extends CGFobject {
       this.materialTriangle3.setShininess(100);
   
       this.materialTriangle4 = new CGFappearance(scene);
-      this.materialTriangle4.setDiffuse(1, 0.5, 0.9, 1); 
+      this.materialTriangle4.setDiffuse(1, 1, 1, 1); 
       this.materialTriangle4.setSpecular(1,1,1,1);
       this.materialTriangle4.setShininess(100);
   
@@ -58,6 +58,10 @@ export class MyTangram extends CGFobject {
 
     loadParallelogramTexture(texture) {
         this.materialParallelogram.loadTexture(texture);
+    }
+
+    loadTriangle4Texture(texture) {
+        this.materialTriangle4.loadTexture(texture);
     }
 
     display() {

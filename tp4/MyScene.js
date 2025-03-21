@@ -42,6 +42,7 @@ export class MyScene extends CGFscene {
         this.quadMaterial.loadTexture('images/default.png');
         this.tangram.loadDiamondTexture('images/tangram.png');
         this.tangram.loadParallelogramTexture('images/tangram.png');
+        this.tangram.loadTriangle4Texture('images/tangram.png');
         this.quadMaterial.setTextureWrap('REPEAT', 'REPEAT');
         //------
 
