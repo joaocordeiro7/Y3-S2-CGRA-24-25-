@@ -1,6 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyQuad } from "./MyQuad.js";
 import { MyTangram } from "./MyTangram.js";
+import { MyUnitCubeQuad } from "./MyUnitCubeQuad.js";
 
 /**
  * MyScene
@@ -31,7 +32,15 @@ export class MyScene extends CGFscene {
         this.displayQuad = false;
 
         this.tangram = new MyTangram(this);
-        this.displayTangram = true;
+        this.displayTangram = false;
+
+        this.textureMineTop = new CGFtexture(this, 'images/mineTop.png');
+        this.textureMineSide = new CGFtexture(this, 'images/mineSide.png');
+        this.textureMineBottom = new CGFtexture(this, 'images/mineBottom.png');
+
+        this.mineCube = new MyUnitCubeQuad(this, this.textureMineTop, this.textureMineSide, this.textureMineSide, this.textureMineSide, this.textureMineSide, this.textureMineBottom);
+        this.displayCube = true;
+
 
         //------ Applied Material
         this.quadMaterial = new CGFappearance(this);
@@ -143,6 +152,10 @@ export class MyScene extends CGFscene {
         if(this.displayTangram == true){
             this.tangram.display();
         }
+
+        if(this.displayCube == true){
+            this.mineCube.display();
         // ---- END Primitive drawing section
+        }
     }
 }
