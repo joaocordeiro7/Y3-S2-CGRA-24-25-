@@ -5,15 +5,11 @@ precision highp float;
 varying vec2 vTextureCoord;
 
 uniform sampler2D uSampler;
-uniform sampler2D uSampler2;
-uniform float timeFactor;
 
 void main() {
-	vec4 color = texture2D(uSampler, vTextureCoord+vec2(timeFactor*.01,0.0));
-	vec4 filter = texture2D(uSampler2, vec2(0.0,0.1)+vTextureCoord);
+    vec4 color = texture2D(uSampler, vTextureCoord);
 
-	if (filter.b > 0.5)
-		color=vec4(0.52, 0.18, 0.11, 1.0);
-	
-	gl_FragColor = color;
+    float luminance = 0.299 * color.r + 0.587 * color.g + 0.114 * color.b;
+
+    gl_FragColor = vec4(luminance, luminance, luminance, color.a);
 }
