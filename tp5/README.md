@@ -12,4 +12,7 @@ In part 1 still, we changed the animation shader to make the object move back an
 
 ![Screenshot 2](screenshots/cg-t11g11-tp5-2.png)
 
+In part 2, we weren't able to map the shader with an image and texture it with another, we were only able to apply the same texture for both goals.
 
+![Screenshot 3](screenshots/cg-t11g11-tp5-3.png)
+![Screenshot 4](screenshots/cg-t11g11-tp5-4.png)

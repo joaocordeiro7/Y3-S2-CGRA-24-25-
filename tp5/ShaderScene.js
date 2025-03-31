@@ -75,7 +75,7 @@ export class ShaderScene extends CGFscene {
 		this.appearance.setTexture(this.texture);
 		this.appearance.setTextureWrap('REPEAT', 'REPEAT');
 
-		this.texture2 = new CGFtexture(this, "textures/waterMap.jpg");
+		this.texture2 = new CGFtexture(this, "textures/waterTex.jpg");
 
 		// shaders initialization
 
@@ -116,6 +116,8 @@ export class ShaderScene extends CGFscene {
 			'Teapot Shader': 9,
 			'Water': 10,
 		};
+
+
 
 		// shader code panels references
 		this.shadersDiv = document.getElementById("shaders");
