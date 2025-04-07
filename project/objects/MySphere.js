@@ -51,7 +51,7 @@ export class MySphere extends CGFobject {
         }
 
         for (let stack = 0; stack <= this.stacks; stack++) {
-            for (let slice = 0; slice <= this.slices; slice++) {
+            for (let slice = this.slices; slice >= 0; slice--) {
                 let s = slice / this.slices;
                 let t = stack / this.stacks;
                 
