@@ -52,4 +52,13 @@ export class MySphere extends CGFobject {
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
     }
+    
+    setFillMode() { 
+		this.primitiveType=this.scene.gl.TRIANGLE_STRIP;
+	}
+
+	setLineMode() 
+	{ 
+		this.primitiveType=this.scene.gl.LINES;
+	};
 }

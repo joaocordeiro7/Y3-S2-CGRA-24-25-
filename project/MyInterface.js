@@ -19,6 +19,8 @@ export class MyInterface extends CGFinterface {
 
         this.initKeys();
 
+        this.gui.add(this.scene, 'wireframe').onChange(this.scene.onWireframeChanged.bind(this.scene));
+
         return true;
     }
 

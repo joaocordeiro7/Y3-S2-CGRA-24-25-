@@ -9,6 +9,8 @@ import { MySphere } from "./MySphere.js";
 export class MyScene extends CGFscene {
   constructor() {
     super();
+    this.selectedObject = 1;
+    this.wireframe = false;
   }
   init(application) {
     super.init(application);
@@ -33,6 +35,11 @@ export class MyScene extends CGFscene {
     this.plane = new MyPlane(this, 64);
 
     this.earth = new MySphere(this, 64, 64);
+
+    this.objects = [
+      this.plane,
+      this.earth,
+    ];
   }
   initLights() {
     this.lights[0].setPosition(200, 200, 200, 1);
@@ -49,6 +56,21 @@ export class MyScene extends CGFscene {
       vec3.fromValues(0, 0, 0)
     );
   }
+
+  onSelectedObjectChanged(v) {
+		// update wireframe mode when the object changes
+		this.onWireframeChanged(this.wireframe);
+	}
+
+	// updates the selected object's wireframe mode
+	onWireframeChanged(v) {
+		if (v)
+			this.objects[this.selectedObject].setLineMode();
+		else
+			this.objects[this.selectedObject].setFillMode();
+
+	}
+
   checkKeys() {
     var text = "Keys pressed: ";
     var keysPressed = false;
