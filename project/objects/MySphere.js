@@ -16,6 +16,7 @@ export class MySphere extends CGFobject {
         this.vertices = [];
         this.indices = [];
         this.normals = [];
+        this.texCoords = [];
 
         let angle = (2 * Math.PI) / this.slices;
 
@@ -46,6 +47,15 @@ export class MySphere extends CGFobject {
 
                 this.indices.push(first, first + 1, second);
                 this.indices.push(second, first + 1, second + 1);
+            }
+        }
+
+        for (let stack = 0; stack <= this.stacks; stack++) {
+            for (let slice = 0; slice <= this.slices; slice++) {
+                let s = slice / this.slices;
+                let t = stack / this.stacks;
+                
+                this.texCoords.push(s, t);
             }
         }
 

@@ -1,4 +1,4 @@
-import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
+import { CGFscene, CGFcamera, CGFaxis, CGFappearance } from "../lib/CGF.js";
 import { MyPlane } from "./objects/MyPlane.js";
 import { MySphere } from "./objects/MySphere.js";
 
@@ -35,6 +35,9 @@ export class MyScene extends CGFscene {
     this.plane = new MyPlane(this, 64);
 
     this.earth = new MySphere(this, 64, 64);
+
+    this.earthMaterial = new CGFappearance(this);
+    this.earthMaterial.loadTexture("textures/earth.jpg");
 
     this.objects = [
       this.plane,
@@ -125,6 +128,7 @@ export class MyScene extends CGFscene {
     this.pushMatrix();
     this.scale(30, 30, 30);
     this.translate(0, 0, 0);
+    this.earthMaterial.apply();
     this.earth.display();
     this.popMatrix(); 
   }
