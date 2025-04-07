@@ -117,13 +117,14 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.scale(400, 1, 400);
+    this.translate(0,-40, 0);
     this.rotate(-Math.PI / 2, 1, 0, 0);
     this.plane.display();
     this.popMatrix();
 
     this.pushMatrix();
     this.scale(30, 30, 30);
-    this.translate(0, 1.3, 0);
+    this.translate(0, 0, 0);
     this.earth.display();
     this.popMatrix(); 
   }
