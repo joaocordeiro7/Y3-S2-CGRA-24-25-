@@ -1,6 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
-import { MyPlane } from "./MyPlane.js";
-import { MySphere } from "./MySphere.js";
+import { MyPlane } from "./objects/MyPlane.js";
+import { MySphere } from "./objects/MySphere.js";
 
 /**
  * MyScene
