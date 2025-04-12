@@ -5,10 +5,11 @@ import {CGFobject} from '../../lib/CGF.js';
  * @param scene - Reference to MyScene object
  */
 export class MySphere extends CGFobject {
-    constructor(scene, slices, stacks) {
+    constructor(scene, slices, stacks, inverted) {
         super(scene);
         this.slices = slices;
         this.stacks = stacks;
+        this.inverted = inverted;
         this.initBuffers();
     }
 
@@ -35,7 +36,13 @@ export class MySphere extends CGFobject {
                 let z = sinTheta * sinPhi;
 
                 this.vertices.push(x, y, z);
-                this.normals.push(x, y, z);
+
+                if(this.inverted == false) {
+                    this.normals.push(x, y, z);
+                }
+                else {
+                    this.normals.push(-x, -y, -z);
+                }
             }
         }
 
@@ -44,9 +51,14 @@ export class MySphere extends CGFobject {
                 let first = stack * (this.slices + 1) + slice;
                 let second = first + this.slices + 1;
 
-
-                this.indices.push(first, first + 1, second);
-                this.indices.push(second, first + 1, second + 1);
+                if(this.inverted == false) {
+                    this.indices.push(first, first + 1, second);
+                    this.indices.push(second, first + 1, second + 1);
+                }
+                else {
+                    this.indices.push(first, second, first + 1);
+                    this.indices.push(second, second + 1, first + 1);
+                }
             }
         }
 

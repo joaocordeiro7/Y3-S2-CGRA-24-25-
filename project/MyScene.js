@@ -1,6 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./objects/MyPlane.js";
 import { MySphere } from "./objects/MySphere.js";
+import { MyPanorama } from "./objects/MyPanorama.js";
 
 /**
  * MyScene
@@ -31,13 +32,17 @@ export class MyScene extends CGFscene {
     this.setUpdatePeriod(50);
 
     this.earthTexture= new CGFtexture(this, 'textures/earth.jpg');
+    this.panoramaTexture = new CGFtexture(this, 'textures/panorama.jpg');
+    this.grassTexture = new CGFtexture(this, 'textures/grass.jpg');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
 
-    this.earth = new MySphere(this, 64, 64);
+    this.earth = new MySphere(this, 64, 64, false);
+    this.panorama = new MySphere(this, 64, 64, true);
 
+    this.displayEarth = false;
 
     this.objects = [
       this.plane,
@@ -118,6 +123,8 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
 
+    this.grassTexture.bind(0);
+    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
     this.pushMatrix();
     this.scale(400, 1, 400);
     this.translate(0,-40, 0);
@@ -125,12 +132,24 @@ export class MyScene extends CGFscene {
     this.plane.display();
     this.popMatrix();
 
-    this.earthTexture.bind(0);
-    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.NEAREST);
+    if(this.displayEarth) {
+      this.earthTexture.bind(0);
+      this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+      this.pushMatrix();
+      this.scale(10, 10, 10);
+      this.translate(0, 0, 0);
+      this.earth.display();
+      this.popMatrix(); 
+    }
+
+    this.panoramaTexture.bind(0);
+    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
     this.pushMatrix();
-    this.scale(30, 30, 30);
+    this.scale(400, 400, 400);
     this.translate(0, 0, 0);
-    this.earth.display();
-    this.popMatrix(); 
+    this.panorama.display();
+    this.popMatrix();
+
   }
 }

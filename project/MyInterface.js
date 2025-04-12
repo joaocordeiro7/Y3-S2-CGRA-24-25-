@@ -20,6 +20,7 @@ export class MyInterface extends CGFinterface {
         this.initKeys();
 
         this.gui.add(this.scene, 'wireframe').onChange(this.scene.onWireframeChanged.bind(this.scene));
+        this.gui.add(this.scene, 'displayEarth').name("Display Earth");
 
         return true;
     }
