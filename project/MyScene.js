@@ -134,15 +134,6 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
 
-    this.grassTexture.bind(0);
-    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
-    this.pushMatrix();
-    this.scale(400, 1, 400);
-    this.translate(0,0, 0);
-    this.rotate(-Math.PI / 2, 1, 0, 0);
-    this.plane.display();
-    this.popMatrix();
-
     if(this.displayEarth) {
       this.earthTexture.bind(0);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
@@ -152,20 +143,29 @@ export class MyScene extends CGFscene {
       this.earth.display();
       this.popMatrix(); 
     }
+    else {
+      this.grassTexture.bind(0);
+      this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+      this.pushMatrix();
+      this.scale(400, 1, 400);
+      this.translate(0,0, 0);
+      this.rotate(-Math.PI / 2, 1, 0, 0);
+      this.plane.display();
+      this.popMatrix();
 
-    this.panoramaTexture.bind(0);
-    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
-    this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
-    this.pushMatrix();
-    this.scale(400, 400, 400);
-    this.translate(0, 0, 0);
-    this.panorama.display();
-    this.popMatrix();
+      this.panoramaTexture.bind(0);
+      this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+      this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+      this.pushMatrix();
+      this.scale(400, 400, 400);
+      this.translate(0, 0, 0);
+      this.panorama.display();
+      this.popMatrix();
 
-    this.pushMatrix();
-    this.scale(10, 10, 10);     
-    this.building.display();
-    this.popMatrix();
-
+      this.pushMatrix();
+      this.scale(10, 10, 10);     
+      this.building.display();
+      this.popMatrix();
+    }
   }
 }
