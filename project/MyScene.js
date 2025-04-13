@@ -2,6 +2,8 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/
 import { MyPlane } from "./objects/MyPlane.js";
 import { MySphere } from "./objects/MySphere.js";
 import { MyPanorama } from "./objects/MyPanorama.js";
+import { MyBuilding } from "./objects/MyBuilding.js";
+import { MyWindow } from "./objects/MyWindow.js";
 
 /**
  * MyScene
@@ -41,6 +43,15 @@ export class MyScene extends CGFscene {
 
     this.earth = new MySphere(this, 64, 64, false);
     this.panorama = new MySphere(this, 64, 64, true);
+    this.window = new MyWindow(this, "textures/window.jpg");
+    this.building = new MyBuilding(
+      this,
+      12,                     // Largura total do edifício
+      3,                      // Nº andares dos módulos 
+      2,                      // Nº janelas por andar
+      "textures/window.jpg",    // Textura da janela 
+      [0.7, 0.7, 0.7]          // Cor do edifício (clarinho)
+    );
 
     this.displayEarth = false;
 
@@ -127,7 +138,7 @@ export class MyScene extends CGFscene {
     this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
     this.pushMatrix();
     this.scale(400, 1, 400);
-    this.translate(0,-40, 0);
+    this.translate(0,0, 0);
     this.rotate(-Math.PI / 2, 1, 0, 0);
     this.plane.display();
     this.popMatrix();
@@ -149,6 +160,11 @@ export class MyScene extends CGFscene {
     this.scale(400, 400, 400);
     this.translate(0, 0, 0);
     this.panorama.display();
+    this.popMatrix();
+
+    this.pushMatrix();
+    this.scale(10, 10, 10);     
+    this.building.display();
     this.popMatrix();
 
   }
