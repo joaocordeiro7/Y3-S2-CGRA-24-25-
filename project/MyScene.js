@@ -47,7 +47,7 @@ export class MyScene extends CGFscene {
     this.building = new MyBuilding(
       this,
       12,                     // Largura total do edifício
-      3,                      // Nº andares dos módulos 
+      4,                      // Nº andares dos módulos 
       2,                      // Nº janelas por andar
       "textures/window.jpg",    // Textura da janela 
       [0.7, 0.7, 0.7]          // Cor do edifício (clarinho)

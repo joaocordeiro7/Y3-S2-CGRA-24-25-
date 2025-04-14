@@ -34,8 +34,8 @@ class MyBuilding extends CGFobject {
     
         // module heights
         this.floorHeight = 1.2;
-        this.sideHeight = this.numFloors * this.floorHeight;
-        this.centralHeight = (this.numFloors + 1) * this.floorHeight;
+        this.sideHeight = (this.numFloors - 1) * this.floorHeight;
+        this.centralHeight = this.numFloors * this.floorHeight;
     
         // elements
         this.quad = new MyQuad(this.scene);
@@ -148,7 +148,7 @@ class MyBuilding extends CGFobject {
         this.scene.popMatrix();
   
         // windows
-        let numFloors = height / this.floorHeight;
+        let numFloors = Math.floor(height / this.floorHeight);  // Ensure whole number of floors
         let windowsPerFloor = this.windowsPerFloor;  
         
         for (let floor = 0; floor < numFloors; floor++) {
@@ -179,7 +179,7 @@ class MyBuilding extends CGFobject {
             // sign
             this.scene.pushMatrix();
             this.signMaterial.apply();
-            this.scene.translate(0, -height / 2 + 1.2, depth / 2 + 0.01);
+            this.scene.translate(0, -height / 2 + 1.15, depth / 2 + 0.01);
             this.scene.scale(1.3, 0.5, 1);
             this.sign.display();
             this.scene.popMatrix();
