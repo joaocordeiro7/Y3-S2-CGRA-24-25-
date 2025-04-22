@@ -3,7 +3,7 @@ import { MyPlane } from "./objects/MyPlane.js";
 import { MySphere } from "./objects/MySphere.js";
 import { MyPanorama } from "./objects/MyPanorama.js";
 import { MyBuilding } from "./objects/MyBuilding.js";
-import { MyWindow } from "./objects/MyWindow.js";
+import { MyTree } from "./objects/MyTree.js";
 
 /**
  * MyScene
@@ -43,15 +43,30 @@ export class MyScene extends CGFscene {
 
     this.earth = new MySphere(this, 64, 64, false);
     this.panorama = new MySphere(this, 64, 64, true);
-    this.window = new MyWindow(this, "textures/window.jpg");
     this.building = new MyBuilding(
       this,
       12,                     // Largura total do edifício
       4,                      // Nº andares dos módulos 
       2,                      // Nº janelas por andar
       "textures/window.jpg",    // Textura da janela 
-      [0.7, 0.7, 0.7]          // Cor do edifício (clarinho)
+      [0.7, 0.7, 0.7]          // Cor do edifício
     );
+    this.tree = new MyTree(this, {
+      rotationAngle: 0,
+      rotationAxis: 'x',
+      trunkRadius: 0.2,
+      height: 2,
+      foliageColor: [0, 1, 0]
+    });
+    this.tree2 = new MyTree(this, {
+      rotationAngle: 0,
+      rotationAxis: 'x',
+      trunkRadius: 0.4,
+      height: 6,
+      foliageColor: [0, 1, 0]
+    });
+
+  
 
     this.displayEarth = false;
 
@@ -144,28 +159,45 @@ export class MyScene extends CGFscene {
       this.popMatrix(); 
     }
     else {
+      //plano 
       this.grassTexture.bind(0);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
       this.pushMatrix();
-      this.scale(400, 1, 400);
+      this.scale(400, 1, 400); // deixar assim
       this.translate(0,0, 0);
       this.rotate(-Math.PI / 2, 1, 0, 0);
       this.plane.display();
       this.popMatrix();
 
+      //panorama
       this.panoramaTexture.bind(0);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
       this.pushMatrix();
-      this.scale(400, 400, 400);
+      this.scale(200, 200, 200); // deixar assim
       this.translate(0, 0, 0);
       this.panorama.display();
       this.popMatrix();
 
+      //edificio
       this.pushMatrix();
-      this.scale(10, 10, 10);     
+      this.scale(5, 5, 5);  // podes mexer
       this.building.display();
       this.popMatrix();
+      
+      //testes de arvores
+      this.pushMatrix();
+      this.translate(50, 0, 50);
+      this.scale(30, 30, 30);  
+      this.tree.display();
+      this.popMatrix();
+      
+      this.pushMatrix();
+      this.translate(80, 0, 80);
+      this.scale(30, 30, 30);
+      this.tree2.display();
+      this.popMatrix();
+
     }
   }
 }
