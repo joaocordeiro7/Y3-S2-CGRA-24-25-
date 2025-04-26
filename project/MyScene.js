@@ -4,6 +4,7 @@ import { MySphere } from "./objects/MySphere.js";
 import { MyPanorama } from "./objects/MyPanorama.js";
 import { MyBuilding } from "./objects/MyBuilding.js";
 import { MyTree } from "./objects/MyTree.js";
+import { MyForest } from "./objects/MyForest.js";
 
 /**
  * MyScene
@@ -50,23 +51,9 @@ export class MyScene extends CGFscene {
       2,                      // Nº janelas por andar
       "textures/window.jpg",    // Textura da janela 
       [0.7, 0.7, 0.7]          // Cor do edifício
-    );
-    this.tree = new MyTree(this, {
-      rotationAngle: 0,
-      rotationAxis: 'x',
-      trunkRadius: 0.2,
-      height: 2,
-      foliageColor: [0, 1, 0]
-    });
-    this.tree2 = new MyTree(this, {
-      rotationAngle: 0,
-      rotationAxis: 'x',
-      trunkRadius: 0.4,
-      height: 6,
-      foliageColor: [0, 1, 0]
-    });
+    );  
 
-  
+    this.forest = new MyForest(this, 5, 4, 20, 20);
 
     this.displayEarth = false;
 
@@ -184,18 +171,12 @@ export class MyScene extends CGFscene {
       this.scale(5, 5, 5);  // podes mexer
       this.building.display();
       this.popMatrix();
-      
-      //testes de arvores
+
+      //floresta
       this.pushMatrix();
-      this.translate(50, 0, 50);
-      this.scale(30, 30, 30);  
-      this.tree.display();
-      this.popMatrix();
-      
-      this.pushMatrix();
-      this.translate(80, 0, 80);
-      this.scale(30, 30, 30);
-      this.tree2.display();
+      this.scale(10, 10, 10);
+      this.translate(8, 0, 8);
+      this.forest.display();
       this.popMatrix();
 
     }
