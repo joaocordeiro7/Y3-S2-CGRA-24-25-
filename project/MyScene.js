@@ -37,6 +37,8 @@ export class MyScene extends CGFscene {
     this.earthTexture= new CGFtexture(this, 'textures/earth.jpg');
     this.panoramaTexture = new CGFtexture(this, 'textures/panorama.jpg');
     this.grassTexture = new CGFtexture(this, 'textures/grass.jpg');
+    this.trunkTexture = new CGFtexture(this, 'textures/trunk.png');
+    this.foliageTexture = new CGFtexture(this, 'textures/leaf.png');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
@@ -53,8 +55,7 @@ export class MyScene extends CGFscene {
       [0.7, 0.7, 0.7]          // Cor do edifício
     );  
 
-    this.forest = new MyForest(this, 5, 4, 20, 20);
-
+    this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture);
     this.displayEarth = false;
 
     this.objects = [

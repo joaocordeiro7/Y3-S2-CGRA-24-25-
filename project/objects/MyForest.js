@@ -2,13 +2,15 @@ import { CGFobject } from '../../lib/CGF.js';
 import { MyTree } from './MyTree.js';
 
 export class MyForest extends CGFobject {
-    constructor(scene, rows, cols, areaWidth, areaHeight) {
+    constructor(scene, rows, cols, areaWidth, areaHeight, trunkTexture, foliageTexture) {
         super(scene);
         this.rows = rows;
         this.cols = cols;
         this.areaWidth = areaWidth;
         this.areaHeight = areaHeight;
         this.trees = [];
+        this.trunkTexture = trunkTexture; // textura do tronco
+        this.foliageTexture = foliageTexture; // textura da folhagem
 
         this.initForest();
     }
@@ -44,7 +46,9 @@ export class MyForest extends CGFobject {
                     trunkRadius: trunkRadius,
                     height: height,
                     foliageColor: foliageColor,
-                    trunkColor: trunkColor
+                    trunkColor: trunkColor,
+                    trunkTexture: this.trunkTexture,
+                    foliageTexture: this.foliageTexture
                 });
                 this.trees.push({ tree, x, z });
             }

@@ -20,6 +20,8 @@ class MyTree extends CGFobject {
       this.height = options.height || 2;
       this.foliageColor = options.foliageColor || [0, 1, 0]; 
       this.trunkColor = options.trunkColor || [0.5, 0.25, 0.08];
+      this.trunkTexture = options.trunkTexture || null; 
+      this.foliageTexture = options.foliageTexture || null;
   
       
       this.foliageHeight = this.height * 0.8;
@@ -50,6 +52,7 @@ class MyTree extends CGFobject {
       this.scene.scale(this.trunkRadius, this.trunkHeight, this.trunkRadius);
       this.scene.setDiffuse(...this.trunkColor, 1);
       this.scene.setAmbient(...this.trunkColor, 1);
+      this.trunkTexture.bind();
       this.trunk.display();
       this.scene.popMatrix();
   
@@ -67,6 +70,7 @@ class MyTree extends CGFobject {
         this.scene.scale(baseScale, heightScale, baseScale);
         this.scene.setDiffuse(...this.foliageColor, 1);
         this.scene.setAmbient(...this.foliageColor, 1);
+        this.foliageTexture.bind();
         this.foliage[i].display();
         this.scene.popMatrix();
 
