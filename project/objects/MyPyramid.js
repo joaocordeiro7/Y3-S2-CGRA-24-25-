@@ -13,6 +13,7 @@ export class MyPyramid extends CGFobject {
         this.stacks = stacks;
         this.initBuffers();
     }
+
     initBuffers() {
         this.vertices = [];
         this.indices = [];
@@ -20,61 +21,74 @@ export class MyPyramid extends CGFobject {
         this.texCoords = [];
 
         var ang = 0;
-        var alphaAng = 2*Math.PI/this.slices;
+        var alphaAng = 2 * Math.PI / this.slices;
 
-        for(var i = 0; i < this.slices; i++){
+        // Lados da pirâmide
+        for (var i = 0; i < this.slices; i++) {
+            var sa = Math.sin(ang);
+            var saa = Math.sin(ang + alphaAng);
+            var ca = Math.cos(ang);
+            var caa = Math.cos(ang + alphaAng);
 
-            var sa=Math.sin(ang);
-            var saa=Math.sin(ang+alphaAng);
-            var ca=Math.cos(ang);
-            var caa=Math.cos(ang+alphaAng);
+            // Triângulo lateral
+            this.vertices.push(0, 1, 0); // topo
+            this.vertices.push(ca, 0, -sa); // base atual
+            this.vertices.push(caa, 0, -saa); // próxima base
 
-            this.vertices.push(0,1,0);
-            this.vertices.push(ca, 0, -sa);
-            this.vertices.push(caa, 0, -saa);
-
-            // triangle normal computed by cross product of two edges
-            var normal= [
-                saa-sa,
-                ca*saa-sa*caa,
-                caa-ca
+            // Normal lateral
+            var normal = [
+                saa - sa,
+                ca * saa - caa * sa,
+                caa - ca
             ];
 
-            // normalization
-            var nsize=Math.sqrt(
-                normal[0]*normal[0]+
-                normal[1]*normal[1]+
-                normal[2]*normal[2]
-                );
-            normal[0]/=nsize;
-            normal[1]/=nsize;
-            normal[2]/=nsize;
+            var nsize = Math.sqrt(normal[0]*normal[0] + normal[1]*normal[1] + normal[2]*normal[2]);
+            normal = normal.map(n => n / nsize);
 
-            // push normal once for each vertex of this triangle
-            this.normals.push(...normal);
-            this.normals.push(...normal);
-            this.normals.push(...normal);
+            this.normals.push(...normal, ...normal, ...normal);
 
-            this.indices.push(3*i, (3*i+1) , (3*i+2) );
+            this.indices.push(3*i, 3*i+1, 3*i+2);
 
             this.texCoords.push(0.5, 1);
             this.texCoords.push(0, 0);
-            this.texCoords.push(1, 0);        
+            this.texCoords.push(1, 0);
 
-            ang+=alphaAng;
+            ang += alphaAng;
+        }
+
+        // BASE da pirâmide
+
+        let baseCenterIndex = this.vertices.length/3; // guarda índice do centro da base
+        this.vertices.push(0, 0, 0); // centro da base
+        this.normals.push(0, -1, 0); // normal para baixo
+        this.texCoords.push(0.5, 0.5);
+
+        ang = 0;
+        for (var i = 0; i < this.slices; i++) {
+            var ca = Math.cos(ang);
+            var sa = Math.sin(ang);
+
+            this.vertices.push(ca, 0, -sa);
+            this.normals.push(0, -1, 0);
+            this.texCoords.push(0.5 + 0.5 * ca, 0.5 - 0.5 * sa);
+
+            ang += alphaAng;
+        }
+
+        for (var i = 0; i < this.slices; i++) {
+            let first = baseCenterIndex;
+            let second = baseCenterIndex + 1 + i;
+            let third = baseCenterIndex + 1 + ((i + 1) % this.slices);
+
+            this.indices.push(first, third, second); // Ordem para ficar virado para baixo
         }
 
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
     }
-    /**
-     * Called when user interacts with GUI to change object's complexity.
-     * @param {integer} complexity - changes number of slices
-     */
-    updateBuffers(complexity){
-        this.slices = 3 + Math.round(9 * complexity); //complexity varies 0-1, so slices varies 3-12
 
-        // reinitialize buffers
+    updateBuffers(complexity) {
+        this.slices = 3 + Math.round(9 * complexity); 
         this.initBuffers();
         this.initNormalVizBuffers();
     }
