@@ -49,9 +49,10 @@ export class MyPyramid extends CGFobject {
 
             this.indices.push(3*i, 3*i+1, 3*i+2);
 
-            this.texCoords.push(0.5, 1);
-            this.texCoords.push(0, 0);
-            this.texCoords.push(1, 0);
+            this.texCoords.push(1, 1); // Top vertex
+            this.texCoords.push(i / this.slices, 0); // Current base vertex
+            this.texCoords.push((i + 1) / this.slices, 0); // Next base vertex
+            
 
             ang += alphaAng;
         }
