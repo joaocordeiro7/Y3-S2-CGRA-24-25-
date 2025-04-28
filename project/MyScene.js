@@ -6,6 +6,7 @@ import { MyBuilding } from "./objects/MyBuilding.js";
 import { MyTree } from "./objects/MyTree.js";
 import { MyForest } from "./objects/MyForest.js";
 import { MyHeli } from "./objects/MyHeli.js";
+import { MyCross } from "./objects/MyCross.js";
 
 /**
  * MyScene
@@ -148,7 +149,7 @@ export class MyScene extends CGFscene {
       this.earth.display();
       this.popMatrix(); 
     }
-    else { 
+    else { /**
       //plano 
       this.grassTexture.bind(0);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
@@ -180,14 +181,16 @@ export class MyScene extends CGFscene {
       this.scale(10, 10, 10);
       this.translate(8, 0, 8);
       this.forest.display();
-      this.popMatrix(); 
+      this.popMatrix(); **/
 
       //helicoptero
       this.pushMatrix();
       this.translate(0, 26, 0);
-      //this.scale(7, 7, 7);
+      this.scale(7, 7, 7);
       this.helicopter.display();
       this.popMatrix();
+
+      
 
     } 
   }

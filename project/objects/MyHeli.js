@@ -4,6 +4,7 @@ import { MyCylinder } from './MyCylinder.js';
 import { MyPyramid } from './MyPyramid.js';  
 import { MyQuad } from './MyQuad.js';
 import { MyTriangle } from './MyTriangle.js';
+import { MyCross } from './MyCross.js';
 
 export class MyHeli extends CGFobject {
     constructor(scene) {
@@ -18,6 +19,7 @@ export class MyHeli extends CGFobject {
         this.tailHelix = new MyQuad(scene);
         this.landingGear = new MyCylinder(scene, 40, 10);
         this.bucket = new MyPyramid(scene, 20, 1);
+        this.helix = new MyCross(scene);
     }
 
     display() {
@@ -49,43 +51,13 @@ export class MyHeli extends CGFobject {
         this.scene.popMatrix();
 
 
-        // Agrupar a rotação das hélices num único push
+        // Hélice principal
         this.scene.pushMatrix();
-        this.scene.rotate(Math.PI/2, 1, 0, 0);  
-        this.scene.translate(0, 0, -2.05); 
-
-        // HÉLICE 1
-        this.scene.pushMatrix();
-        this.scene.translate(3, 0, 0);  
-        this.scene.scale(6, 0.3, 0.1);
-        this.mainHelix.display();
+        this.scene.translate(0, 2.2, 0);
+        this.scene.rotate(Math.PI/2, 1, 0, 0);
+        this.scene.scale(2,2,2);
+        this.helix.display();
         this.scene.popMatrix();
-
-        // HÉLICE 2
-        this.scene.pushMatrix();
-        this.scene.rotate(Math.PI/2, 0, 0, 1); 
-        this.scene.translate(3, 0, 0); 
-        this.scene.scale(6, 0.3, 0.1);
-        this.mainHelix.display();
-        this.scene.popMatrix();
-
-        // HÉLICE 3
-        this.scene.pushMatrix();
-        this.scene.rotate(Math.PI, 0, 0, 1); 
-        this.scene.translate(3, 0, 0);
-        this.scene.scale(6, 0.3, 0.1);
-        this.mainHelix.display();
-        this.scene.popMatrix();
-
-        // HÉLICE 4
-        this.scene.pushMatrix();
-        this.scene.rotate(3*Math.PI/2, 0, 0, 1); 
-        this.scene.translate(3, 0, 0);
-        this.scene.scale(6, 0.3, 0.1);
-        this.mainHelix.display();
-        this.scene.popMatrix();
-
-        this.scene.popMatrix(); // fecha o grupo da hélice
 
         // estrutura do fim da cauda
         this.scene.pushMatrix();
@@ -104,29 +76,13 @@ export class MyHeli extends CGFobject {
         this.tail.display();
         this.scene.popMatrix();
 
-
-        // Tail helix (Hélice da cauda)
+        
+        // HÉLICE da cauda
         this.scene.pushMatrix();
-        this.scene.translate(-9.5, 0.5, 0.95); 
-        this.scene.scale(0.5, 0.5, 0.5); 
-        this.scene.rotate(Math.PI/2, 0, 1, 0); 
-
-        // Primeira pá
-        this.scene.pushMatrix();
-        this.scene.rotate(Math.PI/2, 0, 1, 0); 
-        this.scene.scale(4, 0.3, 0.3);
-        this.tailHelix.display();
-        this.scene.popMatrix();
-
-        // Segunda pá
-        this.scene.pushMatrix();
-        this.scene.rotate(Math.PI/2, 0, 1, 0); 
-        this.scene.rotate(Math.PI/2, 0, 0, 1); 
-        this.scene.scale(4, 0.3, 0.3);
-        this.tailHelix.display();
-        this.scene.popMatrix();
-
-        this.scene.popMatrix();
+        this.scene.translate(-9.5, 0.5, 0.95);
+        this.scene.scale(0.5,0.5,1);
+        this.helix.display();
+        this.scene.popMatrix(); 
 
 
         // Trem de aterragem (esquerdo)
