@@ -41,6 +41,8 @@ export class MyScene extends CGFscene {
     this.grassTexture = new CGFtexture(this, 'textures/grass.jpg');
     this.trunkTexture = new CGFtexture(this, 'textures/trunk.png');
     this.foliageTexture = new CGFtexture(this, 'textures/leaf.png');
+    this.helitexture = new CGFtexture(this, 'textures/yellowplate.png');
+    this.helicetexture = new CGFtexture(this, 'textures/metal.png');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
@@ -56,7 +58,7 @@ export class MyScene extends CGFscene {
       "textures/window.jpg",    // Textura da janela 
       [0.7, 0.7, 0.7]          // Cor do edifício
     );  
-    this.helicopter = new MyHeli(this, 0, 26, 0);
+    this.helicopter = new MyHeli(this, 0, 26, 0, this.helitexture, this.helicetexture);
 
     this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture);
     this.displayEarth = false;

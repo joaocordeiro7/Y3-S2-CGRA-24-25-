@@ -12,6 +12,7 @@ export class MyCylinder extends CGFobject {
         this.vertices = [];
         this.indices = [];
         this.normals = [];
+        this.texCoords = [];
 
         let angle = (2 * Math.PI) / this.slices;
         let stackHeight = 1.0 / this.stacks;
@@ -81,6 +82,34 @@ export class MyCylinder extends CGFobject {
         for (let i = 0; i < this.slices; i++) {
             let nextSlice = (i + 1) % this.slices;
             this.indices.push(baseCenterTopIndex, baseCenterTopIndex + 1 + i, baseCenterTopIndex + 1 + nextSlice);
+        }
+
+        // Texture coordinates
+        for (let stack = 0; stack <= this.stacks; stack++) {
+            let t = stack / this.stacks;
+
+            for (let i = 0; i < this.slices; i++) {
+            let s = i / this.slices;
+            this.texCoords.push(s, t);
+            }
+        }
+
+        // Texture coordinates for bottom base
+        this.texCoords.push(0.5, 0.5); // Center of the bottom base
+        for (let i = 0; i < this.slices; i++) {
+            let theta = i * angle;
+            let x = 0.5 + 0.5 * Math.cos(theta);
+            let y = 0.5 + 0.5 * Math.sin(theta);
+            this.texCoords.push(x, y);
+        }
+
+        // Texture coordinates for top base
+        this.texCoords.push(0.5, 0.5); // Center of the top base
+        for (let i = 0; i < this.slices; i++) {
+            let theta = i * angle;
+            let x = 0.5 + 0.5 * Math.cos(theta);
+            let y = 0.5 + 0.5 * Math.sin(theta);
+            this.texCoords.push(x, y);
         }
 
         this.primitiveType = this.scene.gl.TRIANGLES;

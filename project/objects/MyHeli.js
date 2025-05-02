@@ -5,15 +5,21 @@ import { MyPyramid } from './MyPyramid.js';
 import { MyQuad } from './MyQuad.js';
 import { MyTriangle } from './MyTriangle.js';
 import { MyCross } from './MyCross.js';
+import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../../lib/CGF.js";
+
 
 export class MyHeli extends CGFobject {
-    constructor(scene, x = 0, y = 0, z = 0) {
+    constructor(scene, x = 0, y = 0, z = 0, helitexture, helicetexture) {
         super(scene);
         this.x = x;
         this.y = y;
         this.z = z; 
+        this.helitexture = helitexture;
+        this.helicetexture = helicetexture;
 
         // Partes do helicóptero
+        
+
         this.cabin = new MySphere(scene, 40, 40, false);
         this.tail = new MyCylinder(scene, 40, 40);
         this.butt = new MyPyramid(scene, 4, 1);
@@ -37,6 +43,12 @@ export class MyHeli extends CGFobject {
         this.state = "idle"; // idle, takingOff, flying, landing
 
         this.speedFactor = 1.0;
+
+        this.heliMaterial = new CGFappearance(scene);
+        this.heliMaterial.setAmbient(0.2, 0.2, 0.2, 1.0);
+        this.heliMaterial.setDiffuse(1.0, 1.0, 1.0, 1.0);
+        this.heliMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
+        this.heliMaterial.setShininess(10.0);
     }
 
     //*
@@ -91,10 +103,15 @@ export class MyHeli extends CGFobject {
         this.velocity[2] = this.speed * -Math.sin(-this.orientation);   
     }
 
+
     display() {
+        this.heliMaterial.apply();
+
         // Cabine
         this.scene.pushMatrix();
+
         this.scene.scale(2.92, 1.75, 2.19); 
+        this.helitexture.bind();
         this.cabin.display();
         this.scene.popMatrix();
 
@@ -125,6 +142,7 @@ export class MyHeli extends CGFobject {
         this.scene.translate(0, 2.2, 0);
         this.scene.rotate(Math.PI/2, 1, 0, 0);
         this.scene.scale(2,2,2);
+        this.helicetexture.bind();
         this.helix.display();
         this.scene.popMatrix();
 
@@ -135,6 +153,7 @@ export class MyHeli extends CGFobject {
         this.scene.scale(2,2,2);
         this.scene.translate(0,-5,0);
         this.scene.scale(0.4, 1, 0.7);
+        this.helitexture.bind();
         this.butt.display();
         this.scene.popMatrix();
         
@@ -150,6 +169,7 @@ export class MyHeli extends CGFobject {
         this.scene.pushMatrix();
         this.scene.translate(-9.5, 0.5, 0.95);
         this.scene.scale(0.5,0.5,1);
+        this.helicetexture.bind();
         this.helix.display();
         this.scene.popMatrix(); 
 
@@ -159,6 +179,7 @@ export class MyHeli extends CGFobject {
         this.scene.translate(1, -1.5, -1);
         this.scene.rotate(5 * Math.PI/3, 1, 0, 0);
         this.scene.scale(0.05, 0.05, 1);
+        this.helicetexture.bind();
         this.landingGear.display();
         this.scene.popMatrix();
 
