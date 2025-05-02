@@ -7,8 +7,11 @@ import { MyTriangle } from './MyTriangle.js';
 import { MyCross } from './MyCross.js';
 
 export class MyHeli extends CGFobject {
-    constructor(scene) {
+    constructor(scene, x = 0, y = 0, z = 0) {
         super(scene);
+        this.x = x;
+        this.y = y;
+        this.z = z; 
 
         // Partes do helicóptero
         this.cabin = new MySphere(scene, 40, 40, false);
@@ -20,6 +23,72 @@ export class MyHeli extends CGFobject {
         this.landingGear = new MyCylinder(scene, 40, 10);
         this.bucket = new MyPyramid(scene, 20, 1);
         this.helix = new MyCross(scene);
+
+        this.x = 0;
+        this.y = 26; // altitude
+        this.z = 0;
+
+        this.orientation = 0; // radianos, em torno do eixo Y
+
+        this.speed = 0;
+        this.velocity = [0, 0, 0]; // vetor velocidade
+
+        this.cruiseAltitude = 5; // altitude em voo, falta PARAMETERIZAR
+        this.state = "idle"; // idle, takingOff, flying, landing
+
+        this.speedFactor = 1.0;
+    }
+
+    //*
+    // o 26 eventualmente vai ser o valor da altura do edificio, que pode mudar mediante os andares
+    // a condicao do landing tambem vai ser alterada para poder descer ate a agua
+    update(t) { 
+        if (this.state === "takingOff") {
+            if (this.y < this.cruiseAltitude + 26) {
+                this.y += 0.1 * this.speedFactor;
+            } else {
+                this.state = "flying";
+            }
+        } else if (this.state === "flying") {
+            this.x += this.velocity[0];
+            this.z += this.velocity[2];
+        } else if (this.state === "landing") {
+            if (this.y > 26) {
+                this.y -= 0.1 * this.speedFactor;
+                this.speed *= 0.95; 
+            } else {
+                this.state = "idle";
+                this.y = 26;
+                this.speed = 0;
+                this.velocity = [0, 0, 0];
+            }
+        }
+    }
+
+    turn(v) {
+        this.orientation += v * this.speedFactor;
+        this.updateVelocityDirection();
+      }
+    
+    accelerate(v) {
+        const newSpeed = this.speed + v * this.speedFactor;
+        
+        if ((this.speed >= 3 && v < 0) || (this.speed <= -3 && v > 0)) {
+            this.speed += v * this.speedFactor;
+        }
+        else if (newSpeed >= -3 && newSpeed <= 3) {
+            this.speed = newSpeed;
+        }
+        else {
+            this.speed = Math.sign(newSpeed) * 3;
+        }
+        
+        this.updateVelocityDirection();
+    }
+    
+    updateVelocityDirection() {
+        this.velocity[0] = this.speed * Math.cos(-this.orientation);  
+        this.velocity[2] = this.speed * -Math.sin(-this.orientation);   
     }
 
     display() {

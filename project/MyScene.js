@@ -56,14 +56,17 @@ export class MyScene extends CGFscene {
       "textures/window.jpg",    // Textura da janela 
       [0.7, 0.7, 0.7]          // Cor do edifício
     );  
-    this.helicopter = new MyHeli(this);
+    this.helicopter = new MyHeli(this, 0, 26, 0);
 
     this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture);
     this.displayEarth = false;
 
+    this.speedFactor = 1.0;
+
     this.objects = [
       this.plane,
       this.earth,
+      this.helicopter
     ];
   }
   initLights() {
@@ -97,25 +100,44 @@ export class MyScene extends CGFscene {
 	}
 
   checkKeys() {
-    var text = "Keys pressed: ";
-    var keysPressed = false;
-
-    // Check for key codes e.g. in https://keycode.info/
     if (this.gui.isKeyPressed("KeyW")) {
-      text += " W ";
-      keysPressed = true;
+        this.helicopter.accelerate(0.01);
     }
-
     if (this.gui.isKeyPressed("KeyS")) {
-      text += " S ";
-      keysPressed = true;
+        this.helicopter.accelerate(-0.01);
     }
-    if (keysPressed)
-      console.log(text);
+    if (this.gui.isKeyPressed("KeyA")) {
+        this.helicopter.turn(-0.05);
+    }
+    if (this.gui.isKeyPressed("KeyD")) {
+        this.helicopter.turn(0.05);
+    }
+    if (this.gui.isKeyPressed("KeyP")) {
+        this.helicopter.state = "takingOff";
+    }
+    if (this.gui.isKeyPressed("KeyL")) {
+      this.helicopter.state = "landing";
+    }
+    if (this.gui.isKeyPressed("KeyR")) { 
+        this.helicopter.x = 0;
+        this.helicopter.y = 26;
+        this.helicopter.z = 0;
+        this.helicopter.orientation = 0;
+        this.helicopter.speed = 0;
+        this.helicopter.state = "idle";
+        this.helicopter.updateVelocityDirection();
+    }
+  }
+  
+  setSpeedFactor(v) {
+    this.speedFactor = v;
+    this.helicopter.speedFactor = v;
   }
 
   update(t) {
     this.checkKeys();
+    this.helicopter.update(t);
+    //console.log(this.helicopter.state); 
   }
 
   setDefaultAppearance() {
@@ -149,7 +171,7 @@ export class MyScene extends CGFscene {
       this.earth.display();
       this.popMatrix(); 
     }
-    else { /**
+    else { 
       //plano 
       this.grassTexture.bind(0);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
@@ -181,12 +203,13 @@ export class MyScene extends CGFscene {
       this.scale(10, 10, 10);
       this.translate(8, 0, 8);
       this.forest.display();
-      this.popMatrix(); **/
+      this.popMatrix(); 
 
       //helicoptero
       this.pushMatrix();
-      this.translate(0, 26, 0);
-      this.scale(7, 7, 7);
+      this.translate(this.helicopter.x, this.helicopter.y, this.helicopter.z);
+      this.rotate(-this.helicopter.orientation, 0, 1, 0);
+      //this.scale(7, 7, 7);
       this.helicopter.display();
       this.popMatrix();
 

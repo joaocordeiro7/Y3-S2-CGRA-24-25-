@@ -21,7 +21,7 @@ export class MyInterface extends CGFinterface {
 
         this.gui.add(this.scene, 'wireframe').onChange(this.scene.onWireframeChanged.bind(this.scene));
         this.gui.add(this.scene, 'displayEarth').name("Display Earth");
-
+        this.gui.add(this.scene, 'speedFactor', 0.1, 3.0).name('Speed Factor').onChange(v => this.scene.setSpeedFactor(v));
         return true;
     }
 
