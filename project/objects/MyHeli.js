@@ -34,15 +34,19 @@ export class MyHeli extends CGFobject {
         this.y = 26; // altitude
         this.z = 0;
 
-        this.orientation = 0; // radianos, em torno do eixo Y
-
         this.speed = 0;
         this.velocity = [0, 0, 0]; // vetor velocidade
+        this.speedFactor = 1.0;
 
         this.cruiseAltitude = 5; // altitude em voo, falta PARAMETERIZAR
         this.state = "idle"; // idle, takingOff, flying, landing
 
-        this.speedFactor = 1.0;
+        this.orientation = 0; // radianos, em torno do eixo Y
+
+        this.tiltAngle = 0; // em radianos
+        this.maxTilt = Math.PI / 12; // ~15 graus
+        this.tiltSpeed = 0.01;
+
 
         this.heliMaterial = new CGFappearance(scene);
         this.heliMaterial.setAmbient(0.2, 0.2, 0.2, 1.0);
@@ -64,6 +68,14 @@ export class MyHeli extends CGFobject {
         } else if (this.state === "flying") {
             this.x += this.velocity[0];
             this.z += this.velocity[2];
+            if (Math.abs(this.speed) > 0) {
+                const friction = 0.005;
+                if (this.speed > 0)
+                    this.speed = Math.max(0, this.speed - friction);
+                else
+                    this.speed = Math.min(0, this.speed + friction);
+                this.updateVelocityDirection();
+            }  
         } else if (this.state === "landing") {
             if (this.y > 26) {
                 this.y -= 0.1 * this.speedFactor;
@@ -73,6 +85,24 @@ export class MyHeli extends CGFobject {
                 this.y = 26;
                 this.speed = 0;
                 this.velocity = [0, 0, 0];
+            }
+        }
+    }
+
+    updateTilt(forward, backward) {
+        if(this.state !== "flying") {
+            this.tiltAngle = 0;
+            return;
+        }
+        if (forward) {
+            this.tiltAngle = Math.min(this.tiltAngle + this.tiltSpeed, this.maxTilt);
+        } else if (backward) {
+            this.tiltAngle = Math.max(this.tiltAngle - this.tiltSpeed, -this.maxTilt);
+        } else {
+            if (this.tiltAngle > 0) {
+                this.tiltAngle = Math.max(this.tiltAngle - this.tiltSpeed, 0);
+            } else if (this.tiltAngle < 0) {
+                this.tiltAngle = Math.min(this.tiltAngle + this.tiltSpeed, 0);
             }
         }
     }

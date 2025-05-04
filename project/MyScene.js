@@ -102,12 +102,17 @@ export class MyScene extends CGFscene {
 	}
 
   checkKeys() {
+    let forward = false;
+    let backward = false;
+    
     if (this.gui.isKeyPressed("KeyW")) {
         this.helicopter.accelerate(0.01);
-    }
+        forward = true;
+      }
     if (this.gui.isKeyPressed("KeyS")) {
         this.helicopter.accelerate(-0.01);
-    }
+        backward = true;
+      }
     if (this.gui.isKeyPressed("KeyA")) {
         this.helicopter.turn(-0.05);
     }
@@ -129,6 +134,7 @@ export class MyScene extends CGFscene {
         this.helicopter.state = "idle";
         this.helicopter.updateVelocityDirection();
     }
+    this.helicopter.updateTilt(forward, backward);
   }
   
   setSpeedFactor(v) {
@@ -211,6 +217,7 @@ export class MyScene extends CGFscene {
       this.pushMatrix();
       this.translate(this.helicopter.x, this.helicopter.y, this.helicopter.z);
       this.rotate(-this.helicopter.orientation, 0, 1, 0);
+      this.rotate(-this.helicopter.tiltAngle, 0, 0, 1);
       //this.scale(7, 7, 7);
       this.helicopter.display();
       this.popMatrix();
