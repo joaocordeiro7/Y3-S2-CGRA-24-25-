@@ -47,6 +47,9 @@ export class MyHeli extends CGFobject {
         this.maxTilt = Math.PI / 12; // ~15 graus
         this.tiltSpeed = 0.01;
 
+        this.mainHelixRotation = 0; // em radianos
+        this.tailHelixRotation = 0; // em radianos
+
 
         this.heliMaterial = new CGFappearance(scene);
         this.heliMaterial.setAmbient(0.2, 0.2, 0.2, 1.0);
@@ -104,6 +107,13 @@ export class MyHeli extends CGFobject {
             } else if (this.tiltAngle < 0) {
                 this.tiltAngle = Math.min(this.tiltAngle + this.tiltSpeed, 0);
             }
+        }
+    }
+
+    updateHelix() {
+        if (this.state !== "idle") {
+            this.mainHelixRotation += Math.PI / 8;
+            this.mainHelixRotation %= 2 * Math.PI;
         }
     }
 
@@ -170,8 +180,9 @@ export class MyHeli extends CGFobject {
         // Hélice principal
         this.scene.pushMatrix();
         this.scene.translate(0, 2.2, 0);
-        this.scene.rotate(Math.PI/2, 1, 0, 0);
-        this.scene.scale(2,2,2);
+        this.scene.rotate(Math.PI / 2, 1, 0, 0);
+        this.scene.rotate(this.mainHelixRotation, 0, 0, 1);
+        this.scene.scale(2, 2, 2);
         this.helicetexture.bind();
         this.helix.display();
         this.scene.popMatrix();
@@ -199,6 +210,7 @@ export class MyHeli extends CGFobject {
         this.scene.pushMatrix();
         this.scene.translate(-9.5, 0.5, 0.95);
         this.scene.scale(0.5,0.5,1);
+        this.scene.rotate(this.mainHelixRotation, 0, 0, 1);
         this.helicetexture.bind();
         this.helix.display();
         this.scene.popMatrix(); 

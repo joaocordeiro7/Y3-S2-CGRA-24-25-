@@ -133,8 +133,10 @@ export class MyScene extends CGFscene {
         this.helicopter.speed = 0;
         this.helicopter.state = "idle";
         this.helicopter.updateVelocityDirection();
+        this.helicopter.mainHelixRotation = 0;
     }
     this.helicopter.updateTilt(forward, backward);
+    this.helicopter.updateHelix();
   }
   
   setSpeedFactor(v) {
