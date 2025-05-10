@@ -7,6 +7,7 @@ import { MyTree } from "./objects/MyTree.js";
 import { MyForest } from "./objects/MyForest.js";
 import { MyHeli } from "./objects/MyHeli.js";
 import { MyCross } from "./objects/MyCross.js";
+import { MyBucket } from "./objects/MyBucket.js";
 
 /**
  * MyScene
@@ -223,7 +224,6 @@ export class MyScene extends CGFscene {
       //this.scale(7, 7, 7);
       this.helicopter.display();
       this.popMatrix();
-
       
 
     } 

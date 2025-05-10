@@ -6,6 +6,7 @@ import { MyQuad } from './MyQuad.js';
 import { MyTriangle } from './MyTriangle.js';
 import { MyCross } from './MyCross.js';
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../../lib/CGF.js";
+import { MyBucket } from './MyBucket.js';
 
 
 export class MyHeli extends CGFobject {
@@ -29,6 +30,7 @@ export class MyHeli extends CGFobject {
         this.landingGear = new MyCylinder(scene, 40, 10);
         this.bucket = new MyPyramid(scene, 20, 1);
         this.helix = new MyCross(scene);
+        this.bucket = new MyBucket(scene, 20, 20);
 
         this.x = 0;
         this.y = 26; // altitude
@@ -266,13 +268,10 @@ export class MyHeli extends CGFobject {
         this.landingGear.display();
         this.scene.popMatrix();
 
-
-        /** 
         // Balde de água
         this.scene.pushMatrix();
-        this.scene.translate(0, -2, 0);
-        this.scene.scale(0.5, 0.7, 0.5);
+        this.scene.rotate(-Math.PI/2, 1, 0, 0);
         this.bucket.display();
-        this.scene.popMatrix();**/
+        this.scene.popMatrix();
     }
 }
