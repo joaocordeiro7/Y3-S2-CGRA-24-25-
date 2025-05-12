@@ -50,14 +50,14 @@ class MyBuilding extends CGFobject {
         this.texture = new CGFappearance(this.scene);
         this.texture.setAmbient(0.4, 0.4, 0.4, 1);    
         this.texture.setDiffuse(0.6, 0.6, 0.6, 1);
-        this.texture.setSpecular(0.8, 0.8, 0.8, 1);   
+        this.texture.setSpecular(0.3, 0.3, 0.3, 1);   
         this.texture.setShininess(5.0);
 
         this.doorTexture = new CGFtexture(this.scene, "textures/door.jpg");
         this.doorMaterial = new CGFappearance(this.scene);
         this.doorMaterial.setAmbient(0.4, 0.4, 0.4, 1);    
         this.doorMaterial.setDiffuse(0.6, 0.6, 0.6, 1);    
-        this.doorMaterial.setSpecular(0.8, 0.8, 0.8, 1);   
+        this.doorMaterial.setSpecular(0.3, 0.3, 0.3, 1);   
         this.doorMaterial.setShininess(5.0);                
         this.doorMaterial.setTexture(this.doorTexture);
         
@@ -65,7 +65,7 @@ class MyBuilding extends CGFobject {
         this.signMaterial = new CGFappearance(this.scene);
         this.signMaterial.setAmbient(0.4, 0.4, 0.4, 1);    
         this.signMaterial.setDiffuse(0.6, 0.6, 0.6, 1);    
-        this.signMaterial.setSpecular(0.8, 0.8, 0.8, 1);   
+        this.signMaterial.setSpecular(0.3, 0.3, 0.3, 1);   
         this.signMaterial.setShininess(5.0);                
         this.signMaterial.setTexture(this.signTexture);
 
