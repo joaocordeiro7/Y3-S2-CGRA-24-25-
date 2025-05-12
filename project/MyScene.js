@@ -8,6 +8,7 @@ import { MyForest } from "./objects/MyForest.js";
 import { MyHeli } from "./objects/MyHeli.js";
 import { MyCross } from "./objects/MyCross.js";
 import { MyBucket } from "./objects/MyBucket.js";
+import { MyLake } from "./objects/MyLake.js";
 
 /**
  * MyScene
@@ -44,6 +45,7 @@ export class MyScene extends CGFscene {
     this.foliageTexture = new CGFtexture(this, 'textures/leaf.png');
     this.helitexture = new CGFtexture(this, 'textures/yellowplate.png');
     this.helicetexture = new CGFtexture(this, 'textures/metal.png');
+    this.waterTexture = new CGFtexture(this, 'textures/water.jpg');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
@@ -62,6 +64,14 @@ export class MyScene extends CGFscene {
     this.helicopter = new MyHeli(this, 0, 26, 0, this.helitexture, this.helicetexture);
 
     this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture);
+
+    this.lake = new MyLake(this);
+    this.lakeMaterial = new CGFappearance(this);
+    this.lakeMaterial.setDiffuse(0.4, 0.4, 0.4, 1.0); 
+    this.lakeMaterial.setSpecular(1, 1, 1, 1.0);
+    this.lakeMaterial.setShininess(10.0);
+    this.lakeMaterial.setTexture(this.waterTexture);
+
     this.displayEarth = false;
 
     this.speedFactor = 1.0;
@@ -124,7 +134,9 @@ export class MyScene extends CGFscene {
         this.helicopter.state = "takingOff";
     }
     if (this.gui.isKeyPressed("KeyL")) {
-      this.helicopter.state = "landing";
+      if (this.helicopter.x > -10 && this.helicopter.x < 10 && this.helicopter.z > -10 && this.helicopter.z < 10) {
+        this.helicopter.state = "landing";
+      }
     }
     if (this.gui.isKeyPressed("KeyR")) { 
         this.helicopter.x = 0;
@@ -223,6 +235,15 @@ export class MyScene extends CGFscene {
       this.rotate(-this.helicopter.tiltAngle, 0, 0, 1);
       //this.scale(7, 7, 7);
       this.helicopter.display();
+      this.popMatrix();
+
+      //lago
+      this.pushMatrix();
+      this.translate(-70, 1, 40);
+      this.rotate(-Math.PI / 2, 1, 0, 0);
+      this.scale(30, 30, 30);
+      this.lakeMaterial.apply(); // Apply the darker material
+      this.lake.display();
       this.popMatrix();
       
 
