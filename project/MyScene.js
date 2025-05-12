@@ -67,7 +67,7 @@ export class MyScene extends CGFscene {
 
     this.lake = new MyLake(this);
     this.lakeMaterial = new CGFappearance(this);
-    this.lakeMaterial.setDiffuse(0.4, 0.4, 0.4, 1.0); 
+    this.lakeMaterial.setDiffuse(0.7, 0.7, 0.7, 1.0); 
     this.lakeMaterial.setSpecular(1, 1, 1, 1.0);
     this.lakeMaterial.setShininess(10.0);
     this.lakeMaterial.setTexture(this.waterTexture);
@@ -164,8 +164,8 @@ export class MyScene extends CGFscene {
   }
 
   setDefaultAppearance() {
-    this.setAmbient(0.5, 0.5, 0.5, 1.0);
-    this.setDiffuse(0.5, 0.5, 0.5, 1.0);
+    this.setAmbient(1, 1, 1, 1.0);
+    this.setDiffuse(0.7, 0.7, 0.7, 1.0);
     this.setSpecular(0.5, 0.5, 0.5, 1.0);
     this.setShininess(10.0);
   }
@@ -179,6 +179,7 @@ export class MyScene extends CGFscene {
     this.loadIdentity();
     // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
+    this.lights[0].update();
 
     // Draw axis
     this.axis.display();
