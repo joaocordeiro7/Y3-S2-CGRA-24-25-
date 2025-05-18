@@ -9,6 +9,9 @@ import { MyHeli } from "./objects/MyHeli.js";
 import { MyCross } from "./objects/MyCross.js";
 import { MyBucket } from "./objects/MyBucket.js";
 import { MyLake } from "./objects/MyLake.js";
+import { MyFire } from "./objects/MyFire.js";
+import { MyFlame } from "./objects/MyFlame.js";
+import { MyDiamond } from "./objects/MyDiamond.js";
 
 /**
  * MyScene
@@ -46,6 +49,7 @@ export class MyScene extends CGFscene {
     this.helitexture = new CGFtexture(this, 'textures/yellowplate.png');
     this.helicetexture = new CGFtexture(this, 'textures/metal.png');
     this.waterTexture = new CGFtexture(this, 'textures/water.jpg');
+    this.fireTexture = new CGFtexture(this, 'textures/fire.jpg');
 
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
@@ -63,7 +67,7 @@ export class MyScene extends CGFscene {
     );  
     this.helicopter = new MyHeli(this, 0, 26, 0, this.helitexture, this.helicetexture);
 
-    this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture);
+    this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture, this.fireTexture, 42);
 
     this.lake = new MyLake(this);
     this.lakeMaterial = new CGFappearance(this);
@@ -71,6 +75,10 @@ export class MyScene extends CGFscene {
     this.lakeMaterial.setSpecular(1, 1, 1, 1.0);
     this.lakeMaterial.setShininess(10.0);
     this.lakeMaterial.setTexture(this.waterTexture);
+
+    this.fire = new MyFire(this, this.fireTexture, 2);
+    this.flame = new MyFlame(this, this.fireTexture);
+    this.diamond = new MyDiamond(this);
 
     this.displayEarth = false;
 
@@ -160,6 +168,8 @@ export class MyScene extends CGFscene {
   update(t) {
     this.checkKeys();
     this.helicopter.update(t);
+    //this.forest.update(t);
+
     //console.log(this.helicopter.state); 
   }
 
@@ -167,6 +177,7 @@ export class MyScene extends CGFscene {
     this.setAmbient(1, 1, 1, 1.0);
     this.setDiffuse(0.7, 0.7, 0.7, 1.0);
     this.setSpecular(0.5, 0.5, 0.5, 1.0);
+    this.setEmission(0.0, 0.0, 0.0, 1.0);
     this.setShininess(10.0);
   }
   display() {
@@ -247,6 +258,14 @@ export class MyScene extends CGFscene {
       this.lake.display();
       this.popMatrix();
       
+      this.pushMatrix();
+      this.translate(-70, 10, 40);
+      this.scale(30, 30, 30);
+      //this.fire.display();
+      //this.flame.display();
+      //this.diamond.display();
+      this.popMatrix();
+
 
     } 
   }
