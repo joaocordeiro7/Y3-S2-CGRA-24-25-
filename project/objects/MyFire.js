@@ -8,12 +8,24 @@ export class MyFire extends CGFobject {
         this.height = height;
 
         this.randomOffset = Math.random() * Math.PI * 2;
-        this.flameOffset = Math.random() * 100.0;
+        this.breathingAmplitude = 0.01 + Math.random() * 0.02; // 0.03 ~ 0.08
+        this.breathingFrequency = 1 + Math.random() * 1.2; 
 
         // Parâmetros de animação independentes para cada chama
-        this.animationSpeed = 0.8 + Math.random() * 0.4; // Velocidade de animação única
+        this.animationSpeed = 2.1 + Math.random() * 0.4; // Velocidade de animação única
         this.animationPhase = Math.random() * Math.PI * 2; // Fase de animação única
         this.flameHeight = 0.9 + Math.random() * 0.2; // Altura relativa da chama
+
+        const angle = Math.random() * 2 * Math.PI;
+        const intensity = 0.5 + Math.random() * 0.5; // Intensidade entre 0.5 e 1.0
+        this.windDirection = [
+            Math.cos(angle) * intensity,
+            Math.sin(angle) * intensity
+        ];
+
+        // NOVAS PROPRIEDADES PARA ONDULAÇÃO PRINCIPAL
+        this.mainUndulationAmplitude = 0.25 + Math.random() * 0.5; // Ex: entre 0.25 e 0.5
+        this.mainUndulationFrequency = 1 + Math.random() * 1.5;   // Ex: entre 2.0 e 4.5
 
 
         // Criar material SÓ para o fogo
@@ -29,8 +41,12 @@ export class MyFire extends CGFobject {
         this.fireShader = new CGFshader(this.scene.gl, "shaders/fire.vert", "shaders/fire.frag");
         this.fireShader.setUniformsValues({ 
             timeFactor: 0.0,
+            breathingAmplitude: this.breathingAmplitude,
+            breathingFrequency: this.breathingFrequency,
             randomOffset: this.randomOffset,
-            uOffSet: this.flameOffset
+            windDirection: this.windDirection,
+            mainUndulationAmplitude: this.mainUndulationAmplitude, // NOVO
+            mainUndulationFrequency: this.mainUndulationFrequency  // NOVO
         });
 
         // Criar os dois triângulos
@@ -40,14 +56,17 @@ export class MyFire extends CGFobject {
 
    update(t) {
         // Calcular tempo com fase e velocidade independentes
-        const timeValue = (t % 5000) / 5000.0;
+        const timeValue = (t % 4000) / 4000.0;
         const animatedTime = timeValue * this.animationSpeed + this.animationPhase;
         
         // Atualizar uniforms do shader
         this.fireShader.setUniformsValues({ 
             timeFactor: animatedTime,
-            randomOffset: this.randomOffset,
-            uOffSet: this.flameOffset
+            breathingAmplitude: this.breathingAmplitude,
+            breathingFrequency: this.breathingFrequency,
+            windDirection: this.windDirection,
+            mainUndulationAmplitude: this.mainUndulationAmplitude, // NOVO
+            mainUndulationFrequency: this.mainUndulationFrequency  // NOVO
         });
     }
 
@@ -56,9 +75,6 @@ export class MyFire extends CGFobject {
 
         const oldShader = this.scene.activeShader;
         
-        // Activate fire shader
-        this.fireMaterial.apply()
-
         this.fireMaterial.apply();
         
         // Triângulo 1 - standing vertically

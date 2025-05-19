@@ -27,13 +27,12 @@ export class MyFlame extends CGFobject {
     }
 
     update(t) {
-        this.flameShader.setUniformsValues({ timeFactor: t / 1000.0 });
+        this.flameShader.setUniformsValues({ timeFactor: t / 3000.0 });
     }
 
     display() {
-        const oldShader = this.scene.activeShader;
+        //const oldShader = this.scene.activeShader;
         
-        // Use flame shader
         this.flameMaterial.apply();
 
         this.flameMaterial.apply();
@@ -52,7 +51,7 @@ export class MyFlame extends CGFobject {
         this.diamond2.display();
         this.scene.popMatrix();
 
-        this.scene.setActiveShader(oldShader);
-        this.scene.setDefaultAppearance();
+        //this.scene.setActiveShader(oldShader);
+        //this.scene.setDefaultAppearance();
     }
 }
