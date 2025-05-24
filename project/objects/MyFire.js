@@ -1,5 +1,6 @@
 import { CGFobject, CGFappearance, CGFshader } from "../../lib/CGF.js";
 import { MyTriangle } from "./MyTriangle.js";
+import { MyWavyTriangle } from "./MyWavyTriangle.js";             
 
 export class MyFire extends CGFobject {
     constructor(scene, texture, height=2) {
@@ -24,8 +25,6 @@ export class MyFire extends CGFobject {
         ];
 
         // NOVAS PROPRIEDADES PARA ONDULAÇÃO PRINCIPAL
-        this.mainUndulationAmplitude = 0.25 + Math.random() * 0.5; // Ex: entre 0.25 e 0.5
-        this.mainUndulationFrequency = 1 + Math.random() * 1.5;   // Ex: entre 2.0 e 4.5
 
 
         // Criar material SÓ para o fogo
@@ -45,13 +44,11 @@ export class MyFire extends CGFobject {
             breathingFrequency: this.breathingFrequency,
             randomOffset: this.randomOffset,
             windDirection: this.windDirection,
-            mainUndulationAmplitude: this.mainUndulationAmplitude, // NOVO
-            mainUndulationFrequency: this.mainUndulationFrequency  // NOVO
         });
 
         // Criar os dois triângulos
-        this.triangle1 = new MyTriangle(scene);
-        this.triangle2 = new MyTriangle(scene);
+        this.triangle1 = new MyWavyTriangle(scene);
+        this.triangle2 = new MyWavyTriangle(scene);
     }
 
    update(t) {
@@ -65,8 +62,6 @@ export class MyFire extends CGFobject {
             breathingAmplitude: this.breathingAmplitude,
             breathingFrequency: this.breathingFrequency,
             windDirection: this.windDirection,
-            mainUndulationAmplitude: this.mainUndulationAmplitude, // NOVO
-            mainUndulationFrequency: this.mainUndulationFrequency  // NOVO
         });
     }
 
@@ -75,12 +70,12 @@ export class MyFire extends CGFobject {
 
         const oldShader = this.scene.activeShader;
         
+        this.scene.setActiveShader(this.scene.defaultShader);
         this.fireMaterial.apply();
         
         // Triângulo 1 - standing vertically
         this.scene.pushMatrix();
         this.scene.scale(1, this.height, baseWidth);
-        this.scene.rotate(-3*Math.PI/4, 1, 0, 0);  // rotate 135° around Y
         this.scene.rotate(Math.PI/2, 0, 1, 0);  // rotate 45° around Y to position first triangle
         this.triangle1.display();
         this.scene.popMatrix();
@@ -88,7 +83,6 @@ export class MyFire extends CGFobject {
         // Triângulo 2 - crossed with first one
         this.scene.pushMatrix();
         this.scene.scale(baseWidth, this.height, 1);
-        this.scene.rotate(-3*Math.PI/4, 0, 0, 1);  // rotate 135° around Y
         this.triangle2.display();
         this.scene.popMatrix();
 

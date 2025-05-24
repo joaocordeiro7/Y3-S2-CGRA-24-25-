@@ -261,7 +261,7 @@ export class MyScene extends CGFscene {
       this.pushMatrix();
       this.translate(-70, 10, 40);
       this.scale(30, 30, 30);
-      //this.fire.display();
+      this.fire.display();
       //this.flame.display();
       //this.diamond.display();
       this.popMatrix();

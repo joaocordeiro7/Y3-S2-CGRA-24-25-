@@ -1,6 +1,7 @@
 attribute vec3 aVertexPosition;
 attribute vec2 aTextureCoord;
 
+
 uniform mat4 uMVMatrix;
 uniform mat4 uPMatrix;
 
@@ -9,39 +10,29 @@ uniform float randomOffset;
 uniform float breathingAmplitude;
 uniform float breathingFrequency;
 uniform vec2 windDirection;
-uniform float mainUndulationAmplitude;
-uniform float mainUndulationFrequency;
 
 varying vec2 vTextureCoord;
-varying float vVerticalPosition;
 
 void main() {
     vTextureCoord = aTextureCoord;
-    vVerticalPosition = aVertexPosition.y;
 
-    // Normaliza Y de -1~1 → 0~1
+    // Normaliza altura -1 a 1 → 0 a 1
     float normalizedHeight = (aVertexPosition.y + 1.0) / 2.0;
 
-    // ---------- BREATHING (Vertical) ----------
-    // Aplica pow(normalizedHeight, 2.0) para garantir que a base quase não se move
-    float breathingEffect = breathingAmplitude * sin(timeFactor * breathingFrequency + randomOffset);
-    float actualBreathingOffset = breathingEffect * pow(normalizedHeight, 2.0); // MAIS suave na base
+    // ---------- EFEITO DE "RESPIRAÇÃO" (levemente para cima) ----------
+    float breathing = breathingAmplitude * sin(timeFactor * breathingFrequency + randomOffset);
+    float verticalOffset = breathing * pow(normalizedHeight, 2.0); // agora o topo mexe mais
 
-    // ---------- ONDULAÇÃO LATERAL ----------
-    float undulationInfluence = pow(normalizedHeight, 2.0); // Pode ajustar expoente para mais/menos efeito
+    // ---------- BALANÇO NO TOPO ----------
+    float swayStrength = 0.15 * pow(normalizedHeight, 3.0); // só o topo abana com força
 
-    float lateralX = mainUndulationAmplitude * sin(timeFactor * mainUndulationFrequency + aVertexPosition.y * 4.0 + randomOffset) * undulationInfluence;
-    float lateralZ = mainUndulationAmplitude * cos(timeFactor * mainUndulationFrequency * 0.85 + aVertexPosition.y * 3.0 + randomOffset) * undulationInfluence;
+    float swayX = swayStrength * sin(timeFactor * 2.0 + randomOffset * 3.0 + aVertexPosition.y * 2.0);
+    float swayZ = swayStrength * cos(timeFactor * 2.5 + randomOffset * 1.5 + aVertexPosition.y * 2.5);
 
-    // ---------- VENTO ----------
-    float windInfluence = pow(normalizedHeight, 1.5); // Opcional: ajusta o "empurrão" com o vento
-    float currentLateralStrength = sin(timeFactor * 3.0 + aVertexPosition.y * 4.0 + randomOffset) * 0.5 * windInfluence;
-
-    // ---------- POSIÇÃO FINAL ----------
     vec3 displacedPosition = vec3(
-        aVertexPosition.x + windDirection.x * currentLateralStrength + lateralX,
-        aVertexPosition.y + actualBreathingOffset,
-        aVertexPosition.z + windDirection.y * currentLateralStrength + lateralZ
+        aVertexPosition.x + swayX + windDirection.x * 0.01,
+        aVertexPosition.y + verticalOffset,
+        aVertexPosition.z + swayZ + windDirection.y * 0.01
     );
 
     gl_Position = uPMatrix * uMVMatrix * vec4(displacedPosition, 1.0);

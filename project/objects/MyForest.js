@@ -161,7 +161,7 @@ export class MyForest extends CGFobject {
 
         // Now draw all shaded objects together
         // Set shader once 
-        /** 
+         
         this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
         // Draw ground fires
         for (const { fire, x, z } of this.fires) {
@@ -170,7 +170,7 @@ export class MyForest extends CGFobject {
             this.scene.scale(0.3, 0.10, 0.3);
             fire.display();
             this.scene.popMatrix();
-        } **/
+        } 
 
     // 2. DESENHAR TODAS AS FLAMES (com flameShader)
         let hasFlames = false;
