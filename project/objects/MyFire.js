@@ -49,6 +49,7 @@ export class MyFire extends CGFobject {
         // Criar os dois triângulos
         this.triangle1 = new MyWavyTriangle(scene);
         this.triangle2 = new MyWavyTriangle(scene);
+        
     }
 
    update(t) {
@@ -70,7 +71,6 @@ export class MyFire extends CGFobject {
 
         const oldShader = this.scene.activeShader;
         
-        this.scene.setActiveShader(this.scene.defaultShader);
         this.fireMaterial.apply();
         
         // Triângulo 1 - standing vertically
@@ -88,7 +88,6 @@ export class MyFire extends CGFobject {
 
 
         // Restore original shader
-        this.scene.setActiveShader(oldShader);
-        this.scene.setDefaultAppearance();
+        //this.scene.setDefaultAppearance();
     }
 }

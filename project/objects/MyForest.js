@@ -99,11 +99,12 @@ export class MyForest extends CGFobject {
 
                         const fireX = x + Math.cos(angle) * distance;
                         const fireZ = z + Math.sin(angle) * distance;
-                        const fireHeight = 4 + Math.random() * 10; // entre 4 e 10
-
-                        const fire = new MyFire(this.scene, this.fireTexture, fireHeight); // largura fixada
-                        this.fires.push({ fire, x: fireX, z: fireZ });
+                        const fireHeight = 4 + Math.random() * 10; // random height
+                        const fireY = fireHeight; // This will bring the base to y=0 after scaling
+                        const fire = new MyFire(this.scene, this.fireTexture, fireHeight);
+                        this.fires.push({ fire, x: fireX, z: fireZ, y: fireY });
                     }
+
                     if (Math.random() < 0.8) {
                         // Match exact tree parameters
                         const foliageHeight = height * 0.8;
@@ -164,13 +165,13 @@ export class MyForest extends CGFobject {
          
         this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
         // Draw ground fires
-        for (const { fire, x, z } of this.fires) {
+        for (const { fire, x, z, y } of this.fires) {
             this.scene.pushMatrix();
-            this.scene.translate(x/2, 0, z/2);
+            this.scene.translate(x/2, 1, z/2); 
             this.scene.scale(0.3, 0.10, 0.3);
             fire.display();
             this.scene.popMatrix();
-        } 
+        }
 
     // 2. DESENHAR TODAS AS FLAMES (com flameShader)
         let hasFlames = false;
