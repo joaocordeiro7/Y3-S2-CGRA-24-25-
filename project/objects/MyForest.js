@@ -4,7 +4,7 @@ import { MyFire } from './MyFire.js';
 import { MyFlame } from './MyFlame.js';
 
 export class MyForest extends CGFobject {
-    constructor(scene, rows, cols, areaWidth, areaHeight, trunkTexture, foliageTexture, fireTexture, seed = Math.random()) {
+    constructor(scene, rows, cols, areaWidth, areaHeight, trunkTexture, foliageTexture, fireTexture) {
         super(scene);
         this.rows = rows;
         this.cols = cols;
@@ -15,19 +15,9 @@ export class MyForest extends CGFobject {
         this.trunkTexture = trunkTexture; // textura do tronco
         this.foliageTexture = foliageTexture; // textura da folhagem
         this.fireTexture = fireTexture; // textura do fogo
-        this.seed = seed; // semente para o gerador de números aleatórios
 
-        this.random = this.seededRandom(seed); 
 
         this.initForest();
-    }
-
-    seededRandom(seed) {
-        let s = seed;
-        return function() {
-            s = Math.sin(s) * 10000;
-            return s - Math.floor(s);
-        };
     }
     
     update(t) {
@@ -101,7 +91,7 @@ export class MyForest extends CGFobject {
                         const fireZ = z + Math.sin(angle) * distance;
                         const fireHeight = 4 + Math.random() * 10; // random height
                         const fireY = fireHeight; // This will bring the base to y=0 after scaling
-                        const fire = new MyFire(this.scene, this.fireTexture, fireHeight);
+                        const fire = new MyFire(this.scene, this.fireTexture, fireHeight, fireX, fireZ);
                         this.fires.push({ fire, x: fireX, z: fireZ, y: fireY });
                     }
 
@@ -149,7 +139,6 @@ export class MyForest extends CGFobject {
 
 
     display() {
-        // First draw all trees (no shaders)
         for (const { tree, x, z } of this.trees) {
             this.scene.pushMatrix();
             this.scene.translate(x/2, 0, z/2);
@@ -159,21 +148,20 @@ export class MyForest extends CGFobject {
 
         // Store current shader
         const oldShader = this.scene.activeShader;
-
-        // Now draw all shaded objects together
-        // Set shader once 
          
-        this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
         // Draw ground fires
         for (const { fire, x, z, y } of this.fires) {
+            this.scene.setActiveShader(fire.fireShader);
+            console.log("bending phase:", fire.bendPhase);
             this.scene.pushMatrix();
-            this.scene.translate(x/2, 1, z/2); 
-            this.scene.scale(0.3, 0.10, 0.3);
+            this.scene.translate(x/2, 0, z/2); 
+            this.scene.scale(0.5, 0.1, 0.5);
+            const translateY = 3 * fire.height / 4; // 
+            this.scene.translate(0, translateY, 0);
             fire.display();
             this.scene.popMatrix();
         }
 
-    // 2. DESENHAR TODAS AS FLAMES (com flameShader)
         let hasFlames = false;
         for (const t of this.trees) {
             if (t.flames && t.flames.length > 0) {
@@ -183,7 +171,6 @@ export class MyForest extends CGFobject {
         }
         
         if (hasFlames) {
-            // Encontra primeira flame e seu shader
             let flameShader = null;
             for (const t of this.trees) {
                 if (t.flames && t.flames.length > 0) {
@@ -192,10 +179,8 @@ export class MyForest extends CGFobject {
                 }
             }
             
-            // Ativa o flameShader UMA VEZ
             this.scene.setActiveShader(flameShader);
             
-            // Aplica o material para todas as flames
             let flameMaterial = null;
             for (const t of this.trees) {
                 if (t.flames && t.flames.length > 0) {

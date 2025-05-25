@@ -3,28 +3,30 @@ import { MyTriangle } from "./MyTriangle.js";
 import { MyWavyTriangle } from "./MyWavyTriangle.js";             
 
 export class MyFire extends CGFobject {
-    constructor(scene, texture, height=2) {
+    constructor(scene, texture, height=2, x=0, z=0) {
         super(scene);
         this.texture = texture;
         this.height = height;
+        this.x = x;
+        this.z = z;
 
         this.randomOffset = Math.random() * Math.PI * 2;
         this.breathingAmplitude = 0.01 + Math.random() * 0.02; // 0.03 ~ 0.08
         this.breathingFrequency = 1 + Math.random() * 1.2; 
-
+        this.bendPhase = ((this.x * 0.5 + this.z * 0.3 + Math.random()) * Math.PI) % (Math.PI * 2);
         // Parâmetros de animação independentes para cada chama
-        this.animationSpeed = 2.1 + Math.random() * 0.4; // Velocidade de animação única
+        this.animationSpeed = 3.1 + Math.random() * 0.4; // Velocidade de animação única
         this.animationPhase = Math.random() * Math.PI * 2; // Fase de animação única
         this.flameHeight = 0.9 + Math.random() * 0.2; // Altura relativa da chama
+        this.animatedTime = 0.0; // Tempo animado inicial
 
         const angle = Math.random() * 2 * Math.PI;
-        const intensity = 0.5 + Math.random() * 0.5; // Intensidade entre 0.5 e 1.0
+        const intensity = 0.4 + Math.random() * 0.4; // Intensidade entre 0.5 e 1.0
         this.windDirection = [
             Math.cos(angle) * intensity,
             Math.sin(angle) * intensity
         ];
 
-        // NOVAS PROPRIEDADES PARA ONDULAÇÃO PRINCIPAL
 
 
         // Criar material SÓ para o fogo
@@ -44,6 +46,7 @@ export class MyFire extends CGFobject {
             breathingFrequency: this.breathingFrequency,
             randomOffset: this.randomOffset,
             windDirection: this.windDirection,
+            bendPhase: this.bendPhase,
         });
 
         // Criar os dois triângulos
@@ -55,39 +58,37 @@ export class MyFire extends CGFobject {
    update(t) {
         // Calcular tempo com fase e velocidade independentes
         const timeValue = (t % 4000) / 4000.0;
-        const animatedTime = timeValue * this.animationSpeed + this.animationPhase;
+        this.animatedTime = timeValue * this.animationSpeed + this.animationPhase;
         
-        // Atualizar uniforms do shader
-        this.fireShader.setUniformsValues({ 
-            timeFactor: animatedTime,
-            breathingAmplitude: this.breathingAmplitude,
-            breathingFrequency: this.breathingFrequency,
-            windDirection: this.windDirection,
-        });
     }
 
     display() {
         const baseWidth = 1;
 
-        const oldShader = this.scene.activeShader;
+        // Atualizar uniforms do shader
+        this.fireShader.setUniformsValues({ 
+            timeFactor: this.animatedTime,
+            breathingAmplitude: this.breathingAmplitude,
+            breathingFrequency: this.breathingFrequency,
+            windDirection: this.windDirection,
+            bendPhase: this.bendPhase 
+        });
         
         this.fireMaterial.apply();
         
-        // Triângulo 1 - standing vertically
+        // Triângulo 1 - crossed
         this.scene.pushMatrix();
         this.scene.scale(1, this.height, baseWidth);
-        this.scene.rotate(Math.PI/2, 0, 1, 0);  // rotate 45° around Y to position first triangle
+        this.scene.rotate(Math.PI/2, 0, 1, 0);  
         this.triangle1.display();
         this.scene.popMatrix();
 
-        // Triângulo 2 - crossed with first one
+        // Triângulo 2 - standing vertically
         this.scene.pushMatrix();
         this.scene.scale(baseWidth, this.height, 1);
         this.triangle2.display();
         this.scene.popMatrix();
 
 
-        // Restore original shader
-        //this.scene.setDefaultAppearance();
     }
 }
