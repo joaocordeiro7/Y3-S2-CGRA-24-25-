@@ -168,7 +168,7 @@ export class MyScene extends CGFscene {
   update(t) {
     this.checkKeys();
     this.helicopter.update(t);
-    //this.forest.update(t);
+    this.forest.update(t);
 
     //console.log(this.helicopter.state); 
   }

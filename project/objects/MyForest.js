@@ -4,7 +4,7 @@ import { MyFire } from './MyFire.js';
 import { MyFlame } from './MyFlame.js';
 
 export class MyForest extends CGFobject {
-    constructor(scene, rows, cols, areaWidth, areaHeight, trunkTexture, foliageTexture, fireTexture, seed = Math.random()) {
+    constructor(scene, rows, cols, areaWidth, areaHeight, trunkTexture, foliageTexture, fireTexture) {
         super(scene);
         this.rows = rows;
         this.cols = cols;
@@ -15,19 +15,9 @@ export class MyForest extends CGFobject {
         this.trunkTexture = trunkTexture; // textura do tronco
         this.foliageTexture = foliageTexture; // textura da folhagem
         this.fireTexture = fireTexture; // textura do fogo
-        this.seed = seed; // semente para o gerador de números aleatórios
 
-        this.random = this.seededRandom(seed); 
 
         this.initForest();
-    }
-
-    seededRandom(seed) {
-        let s = seed;
-        return function() {
-            s = Math.sin(s) * 10000;
-            return s - Math.floor(s);
-        };
     }
     
     update(t) {
@@ -95,15 +85,16 @@ export class MyForest extends CGFobject {
                     const numFires = 1 + Math.floor(Math.random() * 3); // entre 1 e 3 fogos por célula
                     for (let i = 0; i < numFires; i++) {
                         const angle = Math.random() * 2 * Math.PI;
-                        const distance = trunkRadius + 1 + Math.random() * 0.3; // afastar do tronco
+                        const distance = trunkRadius + 1 + Math.random() * 0.6; // afastar do tronco
 
                         const fireX = x + Math.cos(angle) * distance;
                         const fireZ = z + Math.sin(angle) * distance;
-                        const fireHeight = 4 + Math.random() * 10; // entre 4 e 10
-
-                        const fire = new MyFire(this.scene, this.fireTexture, fireHeight); // largura fixada
-                        this.fires.push({ fire, x: fireX, z: fireZ });
+                        const fireHeight = 4 + Math.random() * 10; // random height
+                        const fireY = fireHeight; // This will bring the base to y=0 after scaling
+                        const fire = new MyFire(this.scene, this.fireTexture, fireHeight, fireX, fireZ);
+                        this.fires.push({ fire, x: fireX, z: fireZ, y: fireY });
                     }
+
                     if (Math.random() < 0.8) {
                         // Match exact tree parameters
                         const foliageHeight = height * 0.8;
@@ -148,7 +139,6 @@ export class MyForest extends CGFobject {
 
 
     display() {
-        // First draw all trees (no shaders)
         for (const { tree, x, z } of this.trees) {
             this.scene.pushMatrix();
             this.scene.translate(x/2, 0, z/2);
@@ -158,48 +148,80 @@ export class MyForest extends CGFobject {
 
         // Store current shader
         const oldShader = this.scene.activeShader;
-
-        // Now draw all shaded objects together
-        // Set shader once
-        this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
+         
         // Draw ground fires
-        for (const { fire, x, z } of this.fires) {
+        for (const { fire, x, z, y } of this.fires) {
+            this.scene.setActiveShader(fire.fireShader);
+            console.log("bending phase:", fire.bendPhase);
             this.scene.pushMatrix();
-            this.scene.translate(x/2, 0, z/2);
-            this.scene.scale(0.4, 0.14, 0.4);
+            this.scene.translate(x/2, 0, z/2); 
+            this.scene.scale(0.5, 0.1, 0.5);
+            const translateY = 3 * fire.height / 4; // 
+            this.scene.translate(0, translateY, 0);
             fire.display();
             this.scene.popMatrix();
         }
 
-        let flameShader = null;
+        let hasFlames = false;
         for (const t of this.trees) {
             if (t.flames && t.flames.length > 0) {
-                flameShader = t.flames[0].flame.flameShader;
+                hasFlames = true;
                 break;
             }
         }
-        if (flameShader) {
+        
+        if (hasFlames) {
+            let flameShader = null;
+            for (const t of this.trees) {
+                if (t.flames && t.flames.length > 0) {
+                    flameShader = t.flames[0].flame.flameShader;
+                    break;
+                }
+            }
+            
             this.scene.setActiveShader(flameShader);
-            console.log("Drawing tree flames with shader");
-        }
-        for (const { tree, x, z, flames } of this.trees) {
-            if (flames) {
-                for (const { flame, offsetX, offsetZ, height } of flames) {
-                    this.scene.pushMatrix();
-                    this.scene.translate(x/2, 0, z/2);
-                    if (tree.rotationAxis === 'x') {
-                        this.scene.rotate(tree.rotationAngle * Math.PI / 180, 1, 0, 0);
-                    } else {
-                        this.scene.rotate(tree.rotationAngle * Math.PI / 180, 0, 0, 1);
+            
+            let flameMaterial = null;
+            for (const t of this.trees) {
+                if (t.flames && t.flames.length > 0) {
+                    flameMaterial = t.flames[0].flame.flameMaterial;
+                    break;
+                }
+            }
+            if (flameMaterial) flameMaterial.apply();
+            
+            // Desenha todas as flames com o mesmo shader
+            for (const { tree, x, z, flames } of this.trees) {
+                if (flames) {
+                    for (const { flame, offsetX, offsetZ, height } of flames) {
+                        this.scene.pushMatrix();
+                        this.scene.translate(x/2, 0, z/2);
+                        if (tree.rotationAxis === 'x') {
+                            this.scene.rotate(tree.rotationAngle * Math.PI / 180, 1, 0, 0);
+                        } else {
+                            this.scene.rotate(tree.rotationAngle * Math.PI / 180, 0, 0, 1);
+                        }
+                        this.scene.translate(offsetX, height - 0.2, offsetZ);
+                        this.scene.scale(0.8, 0.4, 0.8);
+                        
+                        // Desenha os diamantes sem trocar shader
+                        this.scene.pushMatrix();
+                        this.scene.scale(0.25, 1, 0.25);
+                        this.scene.rotate(Math.PI / 4, 0, 1, 0);
+                        flame.diamond1.display();
+                        this.scene.popMatrix();
+                        
+                        this.scene.pushMatrix();
+                        this.scene.scale(0.25, 1, 0.25);
+                        this.scene.rotate(-Math.PI / 4, 0, 1, 0);
+                        flame.diamond2.display();
+                        this.scene.popMatrix();
+                        
+                        this.scene.popMatrix();
                     }
-                    this.scene.translate(offsetX, height - 0.2, offsetZ);
-                    this.scene.scale(0.5, 0.5, 0.5);
-                    flame.display();
-                    this.scene.popMatrix();
                 }
             }
         }
-
         // Restore original shader once at the end
         this.scene.setActiveShader(oldShader);
     }
