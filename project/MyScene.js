@@ -123,7 +123,7 @@ export class MyScene extends CGFscene {
   checkKeys() {
     let forward = false;
     let backward = false;
-    
+
     if (this.gui.isKeyPressed("KeyW")) {
         this.helicopter.accelerate(0.01);
         forward = true;
@@ -156,6 +156,11 @@ export class MyScene extends CGFscene {
         this.helicopter.updateVelocityDirection();
         this.helicopter.mainHelixRotation = 0;
     }
+    
+    if (this.gui.isKeyPressed("KeyK")) {
+        this.helicopter.startFillingBucket();
+    }
+
     this.helicopter.updateTilt(forward, backward);
     this.helicopter.updateHelix();
   }

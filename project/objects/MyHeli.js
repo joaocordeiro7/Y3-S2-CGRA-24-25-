@@ -58,11 +58,21 @@ export class MyHeli extends CGFobject {
         this.heliMaterial.setDiffuse(1.0, 1.0, 1.0, 1.0);
         this.heliMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
         this.heliMaterial.setShininess(10.0);
+
+        this.bucketState = "idle"; // idle, lowering, waiting, raising
+        this.bucketY = -2; // initial bucket Y offset (relative to heli)
+        this.bucketWaitTime = 2000; // ms to wait at bottom
+        this.bucketTimer = 0;
     }
 
-    //*
-    // o 26 eventualmente vai ser o valor da altura do edificio, que pode mudar mediante os andares
-    // a condicao do landing tambem vai ser alterada para poder descer ate a agua
+    startFillingBucket() {
+        if (this.state === "flying") {
+            this.state = "fillingBucket";
+            this.bucketState = "lowering";
+            this.bucketTimer = 0;
+        }
+    }
+
     update(t) { 
         if (this.state === "takingOff") {
             if (this.y < this.cruiseAltitude + 26) {
@@ -91,6 +101,37 @@ export class MyHeli extends CGFobject {
                 this.speed = 0;
                 this.velocity = [0, 0, 0];
             }
+        } else if (this.state === "fillingBucket") {
+      
+            if (this.bucketState === "lowering") {
+                if (this.bucketY > -26) { // assuming heli.y=26, so bucket at y=0
+                    this.bucketY -= 0.2 * this.speedFactor;
+                    if (this.bucketY <= -26) {
+                        this.bucketY = -26;
+                        this.bucketState = "waiting";
+                        this.bucketTimer = t;
+                    }
+                }
+            }
+            // Wait at bottom
+            else if (this.bucketState === "waiting") {
+                if (t - this.bucketTimer > this.bucketWaitTime) {
+                    this.bucketState = "raising";
+                }
+            }
+            // Raise bucket
+            else if (this.bucketState === "raising") {
+                if (this.bucketY < -2) {
+                    this.bucketY += 0.2 * this.speedFactor;
+                    if (this.bucketY >= -2) {
+                        this.bucketY = -2;
+                        this.bucketState = "idle";
+                        this.state = "flying";
+                    }
+                }
+            }
+            // Prevent movement during filling
+            return;
         }
     }
 
@@ -271,6 +312,7 @@ export class MyHeli extends CGFobject {
         // Balde de água
         this.scene.pushMatrix();
         this.scene.rotate(-Math.PI/2, 1, 0, 0);
+        this.scene.translate(0, 0, this.bucketY);
         this.bucket.display();
         this.scene.popMatrix();
     }

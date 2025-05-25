@@ -20,7 +20,7 @@ export class MyLake extends CGFobject {
         this.texCoords = [];
 
         const radius = 1;
-        const numSides = 6;
+        const numSides = 50;
         const angleIncrement = (2 * Math.PI) / numSides;
 
         this.vertices.push(0, 0, 0);
@@ -40,8 +40,6 @@ export class MyLake extends CGFobject {
         for (let i = 1; i <= numSides; i++) {
             this.indices.push(0, i, i + 1);
         }
-
-        
 
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
