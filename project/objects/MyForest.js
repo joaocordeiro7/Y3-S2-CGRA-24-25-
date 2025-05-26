@@ -92,6 +92,7 @@ export class MyForest extends CGFobject {
                         const fireHeight = 4 + Math.random() * 10; // random height
                         const fireY = fireHeight; // This will bring the base to y=0 after scaling
                         const fire = new MyFire(this.scene, this.fireTexture, fireHeight, fireX, fireZ);
+                        fire.rotationY = Math.random() * 360; // Rotação aleatória em graus
                         this.fires.push({ fire, x: fireX, z: fireZ, y: fireY });
                     }
 
@@ -146,13 +147,13 @@ export class MyForest extends CGFobject {
             this.scene.popMatrix();
         }
 
-        // Store current shader
         const oldShader = this.scene.activeShader;
-         
+
+        // Activate fire shader
+        this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
+
         // Draw ground fires
         for (const { fire, x, z, y } of this.fires) {
-            this.scene.setActiveShader(fire.fireShader);
-            console.log("bending phase:", fire.bendPhase);
             this.scene.pushMatrix();
             this.scene.translate(x/2, 0, z/2); 
             this.scene.scale(0.5, 0.1, 0.5);
@@ -178,18 +179,9 @@ export class MyForest extends CGFobject {
                     break;
                 }
             }
-            
+
             this.scene.setActiveShader(flameShader);
-            
-            let flameMaterial = null;
-            for (const t of this.trees) {
-                if (t.flames && t.flames.length > 0) {
-                    flameMaterial = t.flames[0].flame.flameMaterial;
-                    break;
-                }
-            }
-            if (flameMaterial) flameMaterial.apply();
-            
+
             // Desenha todas as flames com o mesmo shader
             for (const { tree, x, z, flames } of this.trees) {
                 if (flames) {
@@ -224,5 +216,6 @@ export class MyForest extends CGFobject {
         }
         // Restore original shader once at the end
         this.scene.setActiveShader(oldShader);
+
     }
 }
