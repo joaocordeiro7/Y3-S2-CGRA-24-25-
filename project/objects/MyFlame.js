@@ -27,14 +27,17 @@ export class MyFlame extends CGFobject {
     }
 
     update(t) {
-        this.flameShader.setUniformsValues({ timeFactor: t / 3000.0 });
+        const normalizedTime = t % 10000; // Ciclo de 10 segundos
+        this.flameShader.setUniformsValues({
+            timeFactor: normalizedTime / 1000.0 // Normalizado para segundos
+        });
     }
 
     display() {
-        //const oldShader = this.scene.activeShader;
-        
-        this.flameMaterial.apply();
+        this.scene.setActiveShader(this.flameShader);
 
+        const oldShader = this.scene.activeShader;
+        
         this.flameMaterial.apply();
         
         // Diamond 1 - facing Z
@@ -51,7 +54,7 @@ export class MyFlame extends CGFobject {
         this.diamond2.display();
         this.scene.popMatrix();
 
-        //this.scene.setActiveShader(oldShader);
+        this.scene.setActiveShader(oldShader);
         //this.scene.setDefaultAppearance();
     }
 }
