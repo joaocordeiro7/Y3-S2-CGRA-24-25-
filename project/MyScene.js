@@ -12,6 +12,7 @@ import { MyLake } from "./objects/MyLake.js";
 import { MyFire } from "./objects/MyFire.js";
 import { MyFlame } from "./objects/MyFlame.js";
 import { MyDiamond } from "./objects/MyDiamond.js";
+import { MyUnitCubeQuad } from "./objects/MyUnitCubeQuad.js";
 
 /**
  * MyScene
@@ -76,9 +77,7 @@ export class MyScene extends CGFscene {
     this.lakeMaterial.setShininess(10.0);
     this.lakeMaterial.setTexture(this.waterTexture);
 
-    this.fire = new MyFire(this, this.fireTexture, 2);
-    this.flame = new MyFlame(this, this.fireTexture);
-    this.diamond = new MyDiamond(this);
+    this.block = new MyUnitCubeQuad(this, this.waterTexture);
 
     this.displayEarth = false;
 
@@ -89,6 +88,10 @@ export class MyScene extends CGFscene {
       this.earth,
       this.helicopter
     ];
+
+    this.gl.enable(this.gl.BLEND);
+    this.gl.blendFunc(this.gl.SRC_ALPHA, this.gl.ONE_MINUS_SRC_ALPHA);
+
   }
   initLights() {
     this.lights[0].setPosition(200, 200, 200, 1);
@@ -171,6 +174,7 @@ export class MyScene extends CGFscene {
   }
 
   update(t) {
+    this.time = t;
     this.checkKeys();
     this.helicopter.update(t);
     this.forest.update(t);
@@ -264,10 +268,8 @@ export class MyScene extends CGFscene {
       this.popMatrix();
       
       this.pushMatrix();
-      this.translate(-70, 10, 40);
+      this.translate(-70, 50, 40);
       this.scale(30, 30, 30);
-      //this.fire.display();
-      //this.flame.display();
       //this.diamond.display();
       this.popMatrix();
 

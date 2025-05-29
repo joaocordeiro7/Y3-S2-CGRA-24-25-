@@ -33,7 +33,7 @@ export class MyHeli extends CGFobject {
         this.bucket = new MyBucket(scene, 20, 20);
 
         this.x = 0;
-        this.y = 26; // altitude
+        this.y = 26.2; // altitude
         this.z = 0;
 
         this.speed = 0;
@@ -92,19 +92,19 @@ export class MyHeli extends CGFobject {
                 this.updateVelocityDirection();
             }  
         } else if (this.state === "landing") {
-            if (this.y > 26) {
+            if (this.y > 26.2) {
                 this.y -= 0.1 * this.speedFactor;
                 this.speed *= 0.95; 
             } else {
                 this.state = "idle";
-                this.y = 26;
+                this.y = 26.2;
                 this.speed = 0;
                 this.velocity = [0, 0, 0];
             }
         } else if (this.state === "fillingBucket") {
       
             if (this.bucketState === "lowering") {
-                if (this.bucketY > -26) { // assuming heli.y=26, so bucket at y=0
+                if (this.bucketY > -26.2) { // assuming heli.y=26, so bucket at y=0
                     this.bucketY -= 0.2 * this.speedFactor;
                     if (this.bucketY <= -26) {
                         this.bucketY = -26;
