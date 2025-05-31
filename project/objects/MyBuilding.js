@@ -42,15 +42,33 @@ class MyBuilding extends CGFobject {
 
         this.doorMaterial = this.#createTexturedMaterial("textures/door.jpg");
         this.signMaterial = this.#createTexturedMaterial("textures/sign.jpg");
-
+        
+        // Material das luzes vermelhas - versão normal
+        this.redlightMaterial = new CGFappearance(scene);
+        this.redlightMaterial.setAmbient(0.4, 0.0, 0.0, 1.0);
+        this.redlightMaterial.setDiffuse(0.8, 0.0, 0.0, 1.0);
+        this.redlightMaterial.setSpecular(0.2, 0.0, 0.0, 1.0);
+        this.redlightMaterial.setShininess(10.0);
+        this.redlightMaterial.setTexture(new CGFtexture(scene, "textures/redlight.jpg"));
+        
         // Telhado e shader do heliporto
         this.roofTexture = new CGFtexture(scene, "textures/heliport.png");
         this.roofUpTexture = new CGFtexture(scene, "textures/heliport_up.png");
         this.roofDownTexture = new CGFtexture(scene, "textures/heliport_down.png");
+        
+        // Shader para as luzes pulsantes
+        this.redlightShader = new CGFshader(scene.gl, "shaders/redlight.vert", "shaders/redlight.frag");
+        this.redlightShader.setUniformsValues({ 
+            time: 0.0,
+        });
 
-
+        // Shader para o heliporto
         this.heliportShader = new CGFshader(scene.gl, "shaders/heliport.vert", "shaders/heliport.frag");
-        this.heliportShader.setUniformsValues({ blink: 0.0 });
+        this.heliportShader.setUniformsValues({ 
+            blink: 0.0,
+            textureH: 0,
+            textureAlt: 1
+        });
     }
 
     #createTexturedMaterial(texturePath) {
@@ -94,55 +112,15 @@ class MyBuilding extends CGFobject {
 
         // Telhado base (quad simples, cobre toda a área)
         this.scene.pushMatrix();
-        this.scene.translate(0, height / 2, 0.01); // ligeiramente acima
+        this.scene.translate(0, height / 2, 0.01);
         this.scene.rotate(-Math.PI / 2, 1, 0, 0);
-        this.scene.scale(width, depth, 1); // cobre toda a área do módulo
+        this.scene.scale(width, depth, 1);
         this.roof.display();
         this.scene.popMatrix();
 
-        // Telhado central
+        // Telhado central com heliporto
         if (isCentral) {
-            const state = this.scene.helicopter.state;
-            const time = this.scene.time;
-            let blink = 0.0;
-            let altTexture = this.roofUpTexture;
-
-            if (state === "takingOff" || state === "landing") {
-                blink = (Math.floor(time / 400) % 2 === 0) ? 1.0 : 0.0;
-                altTexture = state === "takingOff" ? this.roofUpTexture : this.roofDownTexture;
-            }
-
-            this.scene.setActiveShader(this.heliportShader);
-            this.heliportShader.setUniformsValues({ blink });
-            this.roofTexture.bind(0);
-            altTexture.bind(1);
-            this.heliportShader.setUniformsValues({ textureH: 0, textureAlt: 1 });
-
-            this.scene.pushMatrix();
-            this.scene.translate(0, height / 2 + 0.02, 0.05); // um pouco acima do quad base
-            this.scene.rotate(-Math.PI / 2, 1, 0, 0);
-            this.scene.scale(width * 0.8, depth * 0.8, 1); // menor que o quad base
-            this.roof.display();
-            this.scene.popMatrix();
-
-            this.scene.setActiveShader(this.scene.defaultShader);
-
-            // Luzes no telhado
-            const positions = [
-                [-width / 2 + 1.55, height / 2 - 2.85, -depth / 2 + 2.2],
-                [width / 2 - 1.55, height / 2 - 2.85, -depth / 2 + 2.2],
-                [-width / 2 + 1.55, height / 2 - 1.95, -depth / 2 + 2.2],
-                [width / 2 - 1.55, height / 2 - 1.95, -depth / 2 + 2.2]
-            ];
-
-            for (const pos of positions) {
-                this.scene.pushMatrix();
-                this.scene.translate(...pos);
-                this.scene.scale(0.04, 0.04, 0.4);
-                const cube = new MyUnitCubeQuad(this.scene);
-                cube.display();
-                this.scene.popMatrix();
-            }
+            this.#displayHeliport(width, height, depth);
         }
 
         // Janelas
@@ -174,6 +152,93 @@ class MyBuilding extends CGFobject {
             this.scene.translate(0, -height / 2 + 1.15, depth / 2 + 0.01);
             this.scene.scale(1.3, 0.5, 1);
             this.sign.display();
+            this.scene.popMatrix();
+        }
+    }
+
+    #displayHeliport(width, height, depth) {
+        const state = this.scene.helicopter.state;
+        const time = this.scene.time;
+        let blink = 0.0;
+        let altTexture = this.roofUpTexture;
+
+        // Determinar estado de piscamento e textura alternativa
+        if (state === "takingOff" || state === "landing") {
+            blink = (Math.floor(time / 400) % 2 === 0) ? 1.0 : 0.0;
+            altTexture = state === "takingOff" ? this.roofUpTexture : this.roofDownTexture;
+        }
+
+        // Renderizar heliporto com shader
+        this.scene.setActiveShader(this.heliportShader);
+        this.heliportShader.setUniformsValues({ blink });
+        
+        // Bind das texturas para o heliporto
+        this.roofTexture.bind(0);
+        altTexture.bind(1);
+        
+        this.heliportShader.setUniformsValues({ 
+            textureH: 0, 
+            textureAlt: 1 
+        });
+
+        this.scene.pushMatrix();
+        this.scene.translate(0, height / 2 + 0.02, 0.05);
+        this.scene.rotate(-Math.PI / 2, 1, 0, 0);
+        this.scene.scale(width * 0.8, depth * 0.8, 1);
+        this.roof.display();
+        this.scene.popMatrix();
+
+        // Resetar shader e limpar texturas
+        this.scene.setActiveShader(this.scene.defaultShader);
+        
+        // Limpar bindings de texturas para evitar conflitos
+        this.scene.gl.activeTexture(this.scene.gl.TEXTURE0);
+        this.scene.gl.bindTexture(this.scene.gl.TEXTURE_2D, null);
+        this.scene.gl.activeTexture(this.scene.gl.TEXTURE1);
+        this.scene.gl.bindTexture(this.scene.gl.TEXTURE_2D, null);
+
+        // Luzes nos cantos do heliporto
+        this.#displayHeliportLights(width, height, depth, state, time);
+    }
+
+    #displayHeliportLights(width, height, depth, state, time) {
+        const cubeSize = 0.2;
+        const positions = [
+            [-width/2 + cubeSize/2, height/2 + cubeSize/2, -depth/2 + cubeSize/2], // back-left
+            [ width/2 - cubeSize/2, height/2 + cubeSize/2, -depth/2 + cubeSize/2], // back-right
+            [-width/2 + cubeSize/2, height/2 + cubeSize/2,  depth/2 - cubeSize/2], // front-left
+            [ width/2 - cubeSize/2, height/2 + cubeSize/2,  depth/2 - cubeSize/2], // front-right
+        ];
+
+        const isManobra = state === "takingOff" || state === "landing";
+        const cube = new MyUnitCubeQuad(this.scene);
+
+        for (const pos of positions) {
+            this.scene.pushMatrix();
+            this.scene.translate(...pos);
+            this.scene.scale(cubeSize, cubeSize, cubeSize);
+
+            if (isManobra) {
+                const normalizedTime = (time % 10000) / 1000.0; // 10 segundos
+                console.log(`Normalized time: ${normalizedTime}`);
+                
+                this.redlightMaterial.apply();
+                
+                this.scene.setActiveShader(this.redlightShader);
+                
+                this.redlightShader.setUniformsValues({ 
+                    time: normalizedTime
+                });
+            } else {
+                this.redlightMaterial.apply();
+            }
+
+            cube.display();
+            
+            if (isManobra) {
+                this.scene.setActiveShader(this.scene.defaultShader);
+            }
+
             this.scene.popMatrix();
         }
     }

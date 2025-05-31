@@ -40,7 +40,7 @@ export class MyHeli extends CGFobject {
         this.velocity = [0, 0, 0]; // vetor velocidade
         this.speedFactor = 1.0;
 
-        this.cruiseAltitude = 5; // altitude em voo, falta PARAMETERIZAR
+        this.cruiseAltitude = 7; // altitude em voo, falta PARAMETERIZAR
         this.state = "idle"; // idle, takingOff, flying, landing
 
         this.orientation = 0; // radianos, em torno do eixo Y
@@ -75,7 +75,7 @@ export class MyHeli extends CGFobject {
 
     update(t) { 
         if (this.state === "takingOff") {
-            if (this.y < this.cruiseAltitude + 26) {
+            if (this.y < this.cruiseAltitude + 26.2) {
                 this.y += 0.1 * this.speedFactor;
             } else {
                 this.state = "flying";
