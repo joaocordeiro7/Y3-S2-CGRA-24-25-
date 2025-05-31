@@ -66,7 +66,7 @@ export class MyScene extends CGFscene {
       "textures/window.jpg",    // Textura da janela 
       [0.7, 0.7, 0.7]          // Cor do edifício
     );  
-    this.helicopter = new MyHeli(this, 0, 26, 0, this.helitexture, this.helicetexture);
+    this.helicopter = new MyHeli(this, 0, 26, 0, this.helitexture, this.helicetexture, this.waterTexture);
 
     this.forest = new MyForest(this, 5, 4, 20, 20, this.trunkTexture, this.foliageTexture, this.fireTexture, 42);
 

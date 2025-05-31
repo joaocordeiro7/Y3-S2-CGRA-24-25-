@@ -7,16 +7,20 @@ import { MyTriangle } from './MyTriangle.js';
 import { MyCross } from './MyCross.js';
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../../lib/CGF.js";
 import { MyBucket } from './MyBucket.js';
+import { MyLake } from './MyLake.js';
+import { MyUnitCube } from './MyUnitCube.js';
 
 
 export class MyHeli extends CGFobject {
-    constructor(scene, x = 0, y = 0, z = 0, helitexture, helicetexture) {
+    constructor(scene, x = 0, y = 0, z = 0, helitexture, helicetexture, watertexture) {
         super(scene);
         this.x = x;
         this.y = y;
         this.z = z; 
         this.helitexture = helitexture;
         this.helicetexture = helicetexture;
+        this.watertexture = watertexture;
+        this.filled = false;
 
         // Partes do helicóptero
         
@@ -31,6 +35,7 @@ export class MyHeli extends CGFobject {
         this.bucket = new MyPyramid(scene, 20, 1);
         this.helix = new MyCross(scene);
         this.bucket = new MyBucket(scene, 20, 20);
+        this.bucketwater = new MyLake(scene, 20, 20);
 
         this.x = 0;
         this.y = 26.2; // altitude
@@ -59,17 +64,20 @@ export class MyHeli extends CGFobject {
         this.heliMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
         this.heliMaterial.setShininess(10.0);
 
-        this.bucketState = "idle"; // idle, lowering, waiting, raising
-        this.bucketY = -2; // initial bucket Y offset (relative to heli)
-        this.bucketWaitTime = 2000; // ms to wait at bottom
+        this.bucketState = "idle";
+        this.bucketY = -2;
+        this.bucketWaitTime = 2000;
         this.bucketTimer = 0;
     }
 
     startFillingBucket() {
-        if (this.state === "flying") {
+        if (this.state === "flying" && !this.filled) {
             this.state = "fillingBucket";
             this.bucketState = "lowering";
             this.bucketTimer = 0;
+        }
+        else if (this.state === "flying" && this.filled) {
+            this.state = "throwwingWater";
         }
     }
 
@@ -104,25 +112,27 @@ export class MyHeli extends CGFobject {
         } else if (this.state === "fillingBucket") {
       
             if (this.bucketState === "lowering") {
-                if (this.bucketY > -26.2) { // assuming heli.y=26, so bucket at y=0
-                    this.bucketY -= 0.2 * this.speedFactor;
-                    if (this.bucketY <= -26) {
-                        this.bucketY = -26;
+                if (this.bucketY > -33.2) { 
+                    this.bucketY -= 1 * this.speedFactor; 
+                    if (this.bucketY <= -33) {
+                        this.bucketY = -33;
                         this.bucketState = "waiting";
                         this.bucketTimer = t;
                     }
                 }
             }
-            // Wait at bottom
+
             else if (this.bucketState === "waiting") {
                 if (t - this.bucketTimer > this.bucketWaitTime) {
+                    this.filled = true;
                     this.bucketState = "raising";
+                    this.speed = 0;
                 }
             }
-            // Raise bucket
+
             else if (this.bucketState === "raising") {
                 if (this.bucketY < -2) {
-                    this.bucketY += 0.2 * this.speedFactor;
+                    this.bucketY += 1 * this.speedFactor;
                     if (this.bucketY >= -2) {
                         this.bucketY = -2;
                         this.bucketState = "idle";
@@ -130,7 +140,37 @@ export class MyHeli extends CGFobject {
                     }
                 }
             }
-            // Prevent movement during filling
+
+            return;
+        } else if (this.state === "throwwingWater") {
+
+            if (!this.throwingWaterStartTime) {
+                this.throwingWaterStartTime = t;
+                this.thrownSquares = [];
+                this.numSquares = 20;
+                for (let i = 0; i < this.numSquares; i++) {
+                    this.thrownSquares.push({
+                        x: (Math.random() - 0.5) * 12,
+                        y: this.bucketY - 0.5,
+                        z: (Math.random() - 0.5) * 12, 
+                        vy: -0.07 - Math.random() * 0.05
+                    });
+                }
+            }
+        
+            let allBelow = true;
+            for (let sq of this.thrownSquares) {
+                sq.y += sq.y;
+                if (sq.y > -30) allBelow = false;
+            }
+
+            if (allBelow || t - this.throwingWaterStartTime > 2000) {
+                this.state = "flying";
+                this.filled = false;
+                this.throwingWaterStartTime = null;
+                this.thrownSquares = [];
+            }
+
             return;
         }
     }
@@ -315,5 +355,38 @@ export class MyHeli extends CGFobject {
         this.scene.translate(0, 0, this.bucketY);
         this.bucket.display();
         this.scene.popMatrix();
+
+        if (this.filled)
+        {
+            // Água no balde
+            this.scene.pushMatrix();
+            this.scene.rotate(-Math.PI/2, 1, 0, 0);
+            this.scene.translate(0, 0, this.bucketY-0.05);
+            this.watertexture.bind();
+            this.bucketwater.display();
+            this.scene.popMatrix();
+        }
+
+        if (this.state === "throwwingWater" && this.thrownSquares) {
+
+            // Água lançada
+            this.scene.pushMatrix();
+            for (let sq of this.thrownSquares) {
+                this.scene.pushMatrix();
+
+                this.scene.translate(sq.x, sq.y, sq.z);
+                this.scene.scale(1, 1, 1); // Adjust scale as needed for cubes
+
+                this.scene.setDiffuse(0.0, 1.0, 1.0, 1.0);   
+                this.scene.setAmbient(0.0, 0.5, 0.5, 1.0);   
+                this.scene.setSpecular(0.2, 0.8, 0.8, 1.0);  
+                if (!this.waterCube) this.waterCube = new MyUnitCube(this.scene);
+                this.waterCube.display();
+                this.scene.popMatrix();
+            }
+            this.scene.popMatrix();
+
+            this.heliMaterial.apply();
+        }
     }
 }
