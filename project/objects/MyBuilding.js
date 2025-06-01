@@ -35,8 +35,8 @@ class MyBuilding extends CGFobject {
 
         // Materiais
         this.texture = new CGFappearance(scene);
-        this.texture.setAmbient(0.4, 0.4, 0.4, 1);
-        this.texture.setDiffuse(0.6, 0.6, 0.6, 1);
+        this.texture.setAmbient(1, 1, 1, 1);
+        this.texture.setDiffuse(0.8, 0.8, 0.8, 1);
         this.texture.setSpecular(0.3, 0.3, 0.3, 1);
         this.texture.setShininess(5.0);
 
