@@ -11,11 +11,11 @@ uniform sampler2D uMaskTexture;
 void main() {
     float maskValue = texture2D(uMaskTexture, vTextureCoord).r;
 
+    vec4 color;
     if(maskValue > 0.05) {
-        // Preto puro: água
-        gl_FragColor = texture2D(uWaterTexture, vTextureCoord);
+        color = texture2D(uWaterTexture, vTextureCoord);
     } else {
-        // Qualquer outro valor: relva
-        gl_FragColor = texture2D(uGrassTexture, vTextureCoord);
+        color = texture2D(uGrassTexture, vTextureCoord);
     }
+    gl_FragColor = vec4(color.rgb * 0.7, color.a);
 }
