@@ -50,7 +50,7 @@ export class MyScene extends CGFscene {
     this.foliageTexture = new CGFtexture(this, 'textures/leaf.png');
     this.helitexture = new CGFtexture(this, 'textures/yellowplate.png');
     this.helicetexture = new CGFtexture(this, 'textures/metal.png');
-    //this.waterTexture = new CGFtexture(this, 'textures/water.jpg');
+    this.waterTexture = new CGFtexture(this, 'textures/water.jpg');
     this.fireTexture = new CGFtexture(this, 'textures/fire.jpg');
 
     //Initialize scene objects
@@ -235,8 +235,12 @@ export class MyScene extends CGFscene {
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
       this.pushMatrix();
-      this.scale(200, 200, 200); // deixar assim
-      this.translate(0, 0, 0);
+
+      // Center panorama at camera position
+      const camPos = this.camera.position;
+      this.translate(camPos[0], camPos[1], camPos[2]);
+
+      this.scale(1000, 1000, 1000); // deixar assim
       this.panorama.display();
       this.popMatrix();
 
