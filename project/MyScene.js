@@ -163,6 +163,8 @@
           this.helicopter.state = "idle";
           this.helicopter.updateVelocityDirection();
           this.helicopter.mainHelixRotation = 0;
+          this.helicopter.fireextinguished = false;
+          this.forest.enableFlames();
       }
       
       if (this.gui.isKeyPressed("KeyK")) {
@@ -190,6 +192,11 @@
       } else {
           this.helicopter.canFillBucket = false;
       }
+
+      if (this.helicopter.fireextinguished) {
+        this.forest.disableFlames();
+      }
+
     }
 
     setDefaultAppearance() {
