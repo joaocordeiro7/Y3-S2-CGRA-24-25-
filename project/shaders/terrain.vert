@@ -8,14 +8,24 @@ attribute vec2 aTextureCoord;
 
 uniform mat4 uMVMatrix;
 uniform mat4 uPMatrix;
-uniform mat4 uNMatrix;
+uniform float uTime;
+uniform sampler2D uMaskTexture;
 
 varying vec2 vTextureCoord;
-varying vec3 vNormal;
 
 void main() {
     vTextureCoord = aTextureCoord;
-    vNormal = vec3(uNMatrix * vec4(aVertexNormal, 1.0));
-    
-    gl_Position = uPMatrix * uMVMatrix * vec4(aVertexPosition, 1.0);
+    float maskValue = texture2D(uMaskTexture, aTextureCoord).r;
+
+    vec3 pos = aVertexPosition;
+
+    if(maskValue > 0.5) {
+        float wave = (sin(pos.x * 0.1 + uTime * 2.0) * 3.0 +
+                      cos(pos.z * 0.1 + uTime * 1.5) * 2.0);
+        pos.y -= 5.0 + wave;
+    } else {
+        pos.y += 2.0;
+    }
+
+    gl_Position = uPMatrix * uMVMatrix * vec4(pos, 1.0);
 }
