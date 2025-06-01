@@ -114,10 +114,10 @@ export class MyHeli extends CGFobject {
         } else if (this.state === "fillingBucket") {
       
             if (this.bucketState === "lowering") {
-                if (this.bucketY > -34.2) { 
+                if (this.bucketY > -40.2) { 
                     this.bucketY -= 1 * this.speedFactor; 
-                    if (this.bucketY <= -33) {
-                        this.bucketY = -33;
+                    if (this.bucketY <= -39) {
+                        this.bucketY = -39;
                         this.bucketState = "waiting";
                         this.bucketTimer = t;
                     }
