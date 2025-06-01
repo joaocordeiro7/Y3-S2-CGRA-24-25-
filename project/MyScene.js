@@ -13,6 +13,7 @@ import { MyFire } from "./objects/MyFire.js";
 import { MyFlame } from "./objects/MyFlame.js";
 import { MyDiamond } from "./objects/MyDiamond.js";
 import { MyUnitCubeQuad } from "./objects/MyUnitCubeQuad.js";
+import { MyTerrainLake } from "./objects/MyTerrainLake.js";
 
 /**
  * MyScene
@@ -79,6 +80,8 @@ export class MyScene extends CGFscene {
 
     this.block = new MyUnitCubeQuad(this, this.waterTexture);
 
+    this.terrainLake = new MyTerrainLake(this, 400);
+
     this.displayEarth = false;
 
     this.speedFactor = 1.0;
@@ -88,6 +91,8 @@ export class MyScene extends CGFscene {
       this.earth,
       this.helicopter
     ];
+
+    
 
     this.gl.enable(this.gl.BLEND);
     this.gl.blendFunc(this.gl.SRC_ALPHA, this.gl.ONE_MINUS_SRC_ALPHA);
@@ -174,12 +179,11 @@ export class MyScene extends CGFscene {
   }
 
   update(t) {
-    this.time = t;
-    this.checkKeys();
-    this.helicopter.update(t);
-    this.forest.update(t);
-
-    //console.log(this.helicopter.state); 
+      this.time = t;
+      this.checkKeys();
+      this.helicopter.update(t);
+      this.forest.update(t);
+      this.terrainLake.update(t); 
   }
 
   setDefaultAppearance() {
@@ -260,11 +264,8 @@ export class MyScene extends CGFscene {
 
       //lago
       this.pushMatrix();
-      this.translate(-70, 1, 40);
       this.rotate(-Math.PI / 2, 1, 0, 0);
-      this.scale(30, 30, 30);
-      this.lakeMaterial.apply(); // Apply the darker material
-      this.lake.display();
+      this.terrainLake.display();
       this.popMatrix();
       
       this.pushMatrix();
