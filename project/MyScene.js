@@ -280,6 +280,7 @@
 
         //lago
         this.pushMatrix();
+        this.translate(0, -0.4, 0);
         this.terrainLake.display();
         this.popMatrix();
         
