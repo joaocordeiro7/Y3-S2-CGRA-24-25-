@@ -45,12 +45,12 @@ export class MyScene extends CGFscene {
 
     this.earthTexture= new CGFtexture(this, 'textures/earth.jpg');
     this.panoramaTexture = new CGFtexture(this, 'textures/panorama.jpg');
-    this.grassTexture = new CGFtexture(this, 'textures/grass.jpg');
+    //this.grassTexture = new CGFtexture(this, 'textures/grass.jpg');
     this.trunkTexture = new CGFtexture(this, 'textures/trunk.png');
     this.foliageTexture = new CGFtexture(this, 'textures/leaf.png');
     this.helitexture = new CGFtexture(this, 'textures/yellowplate.png');
     this.helicetexture = new CGFtexture(this, 'textures/metal.png');
-    this.waterTexture = new CGFtexture(this, 'textures/water.jpg');
+    //this.waterTexture = new CGFtexture(this, 'textures/water.jpg');
     this.fireTexture = new CGFtexture(this, 'textures/fire.jpg');
 
     //Initialize scene objects
@@ -221,14 +221,14 @@ export class MyScene extends CGFscene {
     }
     else { 
       //plano 
-      this.grassTexture.bind(0);
+      /*this.grassTexture.bind(0);
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
       this.pushMatrix();
       this.scale(400, 1, 400); // deixar assim
       this.translate(0,0, 0);
       this.rotate(-Math.PI / 2, 1, 0, 0);
       this.plane.display();
-      this.popMatrix();
+      this.popMatrix();*/
 
       //panorama
       this.panoramaTexture.bind(0);
@@ -264,7 +264,6 @@ export class MyScene extends CGFscene {
 
       //lago
       this.pushMatrix();
-      this.rotate(-Math.PI / 2, 1, 0, 0);
       this.terrainLake.display();
       this.popMatrix();
       

@@ -220,7 +220,6 @@ class MyBuilding extends CGFobject {
 
             if (isManobra) {
                 const normalizedTime = (time % 10000) / 1000.0; // 10 segundos
-                console.log(`Normalized time: ${normalizedTime}`);
                 
                 this.redlightMaterial.apply();
                 
