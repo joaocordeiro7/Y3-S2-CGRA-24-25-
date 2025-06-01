@@ -349,11 +349,11 @@ export class MyHeli extends CGFobject {
         this.scene.scale(0.1, 0.1, 5);
         this.landingGear.display();
         this.scene.popMatrix();
-
         // Balde de água
         this.scene.pushMatrix();
         this.scene.rotate(-Math.PI/2, 1, 0, 0);
         this.scene.translate(0, 0, this.bucketY);
+        this.helicetexture.bind(); 
         this.bucket.display();
         this.scene.popMatrix();
 

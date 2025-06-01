@@ -236,7 +236,6 @@ export class MyScene extends CGFscene {
       this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
       this.pushMatrix();
 
-      // Center panorama at camera position
       const camPos = this.camera.position;
       this.translate(camPos[0], camPos[1], camPos[2]);
 
