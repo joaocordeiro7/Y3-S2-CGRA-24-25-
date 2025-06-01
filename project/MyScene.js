@@ -156,7 +156,7 @@
       }
       if (this.gui.isKeyPressed("KeyR")) { 
           this.helicopter.x = 0;
-          this.helicopter.y = 26;
+          this.helicopter.y = this.building.centralHeight * 5 + 4.2;
           this.helicopter.z = 0;
           this.helicopter.orientation = 0;
           this.helicopter.speed = 0;
@@ -256,9 +256,9 @@
         this.panorama.display();
         this.popMatrix();
 
-        //edificio
         this.pushMatrix();
-        this.scale(5, 5, 5);  // podes mexer
+        this.scale(5, 5, 5);
+        this.translate(0, 2.0 / 5, 0); 
         this.building.display();
         this.popMatrix();
 

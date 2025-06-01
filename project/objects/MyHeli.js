@@ -34,20 +34,22 @@ export class MyHeli extends CGFobject {
         this.mainHelix = new MyQuad(scene);
         this.tailHelix = new MyQuad(scene);
         this.landingGear = new MyCylinder(scene, 40, 10);
-        this.bucket = new MyPyramid(scene, 20, 1);
         this.helix = new MyCross(scene);
         this.bucket = new MyBucket(scene, 20, 20);
         this.bucketwater = new MyLake(scene, 20, 20);
 
+        this.offset = 4.2;
+        this.altitudeoffset = 9.2 ; 
+
         this.x = 0;
-        this.y = 26.2; // altitude
+        this.y = this.scene.building.centralHeight * 5 + this.offset;
         this.z = 0;
 
         this.speed = 0;
         this.velocity = [0, 0, 0]; // vetor velocidade
         this.speedFactor = 1.0;
 
-        this.cruiseAltitude = 7; // altitude em voo, falta PARAMETERIZAR
+        this.cruiseAltitude = this.scene.building.centralHeight * 5 + this.altitudeoffset; // altitude em voo
         this.state = "idle"; // idle, takingOff, flying, landing
 
         this.orientation = 0; // radianos, em torno do eixo Y
@@ -92,7 +94,7 @@ export class MyHeli extends CGFobject {
 
     update(t) { 
         if (this.state === "takingOff") {
-            if (this.y < this.cruiseAltitude + 26.2) {
+            if (this.y < this.cruiseAltitude) {
                 this.y += 0.1 * this.speedFactor;
             } else {
                 this.state = "flying";
@@ -109,12 +111,12 @@ export class MyHeli extends CGFobject {
                 this.updateVelocityDirection();
             }  
         } else if (this.state === "landing") {
-            if (this.y > 26.2) {
+            if (this.y > this.scene.building.centralHeight * 5 + this.offset) {
                 this.y -= 0.1 * this.speedFactor;
                 this.speed *= 0.95; 
             } else {
                 this.state = "idle";
-                this.y = 26.2;
+                this.y = this.scene.building.centralHeight * 5 + this.offset;
                 this.speed = 0;
                 this.velocity = [0, 0, 0];
             }
@@ -361,12 +363,18 @@ export class MyHeli extends CGFobject {
         this.landingGear.display();
         this.scene.popMatrix();
         // Balde de água
-        this.scene.pushMatrix();
-        this.scene.rotate(-Math.PI/2, 1, 0, 0);
-        this.scene.translate(0, 0, this.bucketY);
-        this.bucketAppearance.apply(); // Use appearance instead of .bind()
-        this.bucket.display();
-        this.scene.popMatrix();
+        
+        if (
+            ["flying", "landing", "takingOff"].includes(this.scene.helicopter.state) &&
+            this.scene.helicopter.y > this.scene.building.centralHeight * 5 + this.offset + 3
+            ) {
+            this.scene.pushMatrix();
+            this.scene.rotate(-Math.PI/2, 1, 0, 0);
+            this.scene.translate(0, 0, this.bucketY);
+            this.bucketAppearance.apply(); // Use appearance instead of .bind()
+            this.bucket.display();
+            this.scene.popMatrix();
+        }
 
         if (this.filled)
         {
