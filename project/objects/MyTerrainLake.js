@@ -7,7 +7,7 @@ export class MyTerrainLake extends CGFobject {
         this.segments = 64;
         this.loaded = false;
         this.texturesReady = false;
-        this.maskImageData = null; // Store mask image data for water detection
+        this.maskImageData = null; 
         this.initBuffers();
         this.initShader();
         this.initTextures();
@@ -32,7 +32,6 @@ export class MyTerrainLake extends CGFobject {
             }
         }
 
-        // Generate indices - Fixed calculation to prevent vertex overflow
         const vertexCount = this.vertices.length / 3;
         for (let i = 0; i < this.segments; i++) {
             for (let j = 0; j < this.segments; j++) {
@@ -41,7 +40,6 @@ export class MyTerrainLake extends CGFobject {
                 const c = a + 1;
                 const d = b + 1;
 
-                // Check all vertices exist before adding triangles
                 if (a < vertexCount && b < vertexCount && c < vertexCount && d < vertexCount) {
                     // First triangle
                     this.indices.push(a, b, c);
@@ -69,7 +67,6 @@ export class MyTerrainLake extends CGFobject {
             this.waterTexture = new CGFtexture(this.scene, 'textures/water.jpg');
             this.maskTexture = new CGFtexture(this.scene, 'textures/lake_mask.png');
             
-            // Load mask image data for water detection
             this.loadMaskImageData();
             
             setTimeout(() => {
@@ -83,11 +80,9 @@ export class MyTerrainLake extends CGFobject {
     }
 
     loadMaskImageData() {
-        // Create an image element to load the mask
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
-            // Create a canvas to extract pixel data
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = img.width;
@@ -105,38 +100,34 @@ export class MyTerrainLake extends CGFobject {
     isWater(worldX, worldZ) {
         if (!this.maskImageData) return false;
         
-        // Convert world coordinates to texture coordinates (0-1)
         const texX = (worldX / this.size) + 0.5;
         const texZ = (worldZ / this.size) + 0.5;
         
-        // Clamp to valid range
         if (texX < 0 || texX > 1 || texZ < 0 || texZ > 1) return false;
         
-        // Convert to pixel coordinates
         const pixelX = Math.floor(texX * this.maskWidth);
         const pixelY = Math.floor(texZ * this.maskHeight);
         
-        // Get pixel data (RGBA format)
         const index = (pixelY * this.maskWidth + pixelX) * 4;
         const red = this.maskImageData.data[index];
         
-        // Only white (red > 200) is water
         return red > 200;
     }
 
-    // Get water level at position (always 0 for flat lake)
     getWaterLevel(worldX, worldZ) {
         return this.isWater(worldX, worldZ) ? 0 : null;
     }
 
     update(time) {
-        if (this.shader) {
+        if (!this.startTime) this.startTime = time;
+        this.normalizedTime = (time - this.startTime) * 0.001; 
+        
+        if (this.shader && this.texturesReady) {
             try {
                 this.shader.setUniformsValues({
-                    uTime: time || 0
+                    uTime: this.normalizedTime
                 });
             } catch (error) {
-                // Silent error handling
             }
         }
     }
@@ -153,10 +144,13 @@ export class MyTerrainLake extends CGFobject {
             this.waterTexture.bind(1);
             this.maskTexture.bind(2);
 
+            const normalizedTime = (this.scene.time % 100000) * 0.001;
+
             this.shader.setUniformsValues({
                 uGrassTexture: 0,
                 uWaterTexture: 1,
-                uMaskTexture: 2
+                uMaskTexture: 2,
+                uTime: normalizedTime
             });
 
             super.display();
