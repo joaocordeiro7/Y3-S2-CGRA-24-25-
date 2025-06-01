@@ -163,6 +163,10 @@ export class MyScene extends CGFscene {
         this.helicopter.state = "idle";
         this.helicopter.updateVelocityDirection();
         this.helicopter.mainHelixRotation = 0;
+        this.helicopter.tiltAngle = 0;
+        this.helicopter.fireextinguished = false;
+        this.helicopter.canFillBucket = false;
+        
     }
     
     if (this.gui.isKeyPressed("KeyK")) {
@@ -189,6 +193,10 @@ export class MyScene extends CGFscene {
       this.helicopter.canFillBucket = true;
     } else {
         this.helicopter.canFillBucket = false;
+    }
+
+    if (this.helicopter.fireextinguished) {
+      this.forest.disableFlames();
     }
   }
 

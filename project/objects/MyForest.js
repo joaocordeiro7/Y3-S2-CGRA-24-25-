@@ -15,7 +15,7 @@ export class MyForest extends CGFobject {
         this.trunkTexture = trunkTexture; // textura do tronco
         this.foliageTexture = foliageTexture; // textura da folhagem
         this.fireTexture = fireTexture; // textura do fogo
-
+        this.flamesEnabled = true;
 
         this.initForest();
     }
@@ -139,6 +139,15 @@ export class MyForest extends CGFobject {
     }
 
 
+
+    disableFlames() {
+        this.flamesEnabled = false;
+    }
+
+    enableFlames() {
+        this.flamesEnabled = true;
+    }
+
     display() {
         for (const { tree, x, z } of this.trees) {
             this.scene.pushMatrix();
@@ -150,17 +159,20 @@ export class MyForest extends CGFobject {
         const oldShader = this.scene.activeShader;
 
         // Activate fire shader
-        this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
+        if (this.flamesEnabled && this.fires.length > 0)
+            this.scene.setActiveShader(this.fires[0]?.fire.fireShader);
 
         // Draw ground fires
-        for (const { fire, x, z, y } of this.fires) {
-            this.scene.pushMatrix();
-            this.scene.translate(x/2, 0, z/2); 
-            this.scene.scale(0.5, 0.1, 0.5);
-            const translateY = 3 * fire.height / 4; // 
-            this.scene.translate(0, translateY, 0);
-            fire.display();
-            this.scene.popMatrix();
+        if (this.flamesEnabled) {
+            for (const { fire, x, z, y } of this.fires) {
+                this.scene.pushMatrix();
+                this.scene.translate(x/2, 0, z/2); 
+                this.scene.scale(0.5, 0.1, 0.5);
+                const translateY = 3 * fire.height / 4; // 
+                this.scene.translate(0, translateY, 0);
+                fire.display();
+                this.scene.popMatrix();
+            }
         }
 
         let hasFlames = false;
@@ -171,7 +183,7 @@ export class MyForest extends CGFobject {
             }
         }
         
-        if (hasFlames) {
+        if (hasFlames && this.flamesEnabled) {
             let flameShader = null;
             for (const t of this.trees) {
                 if (t.flames && t.flames.length > 0) {

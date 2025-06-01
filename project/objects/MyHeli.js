@@ -158,6 +158,9 @@ export class MyHeli extends CGFobject {
                         vy: -0.07 - Math.random() * 0.05
                     });
                 }
+            if (this.x > 0 && this.x < 200 && this.z > 0 && this.z < 200) {
+                this.fireextinguished = true;
+            }
             }
         
             let allBelow = true;
