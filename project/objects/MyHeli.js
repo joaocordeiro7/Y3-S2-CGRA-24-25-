@@ -22,6 +22,7 @@ export class MyHeli extends CGFobject {
         this.watertexture = watertexture;
         this.filled = false;
         this.fireextinguished = false;
+        this.canFillBucket = false; 
 
         // Partes do helicóptero
         
@@ -72,7 +73,7 @@ export class MyHeli extends CGFobject {
     }
 
     startFillingBucket() {
-        if (this.state === "flying" && !this.filled) {
+        if (this.state === "flying" && !this.filled && this.canFillBucket) {
             this.state = "fillingBucket";
             this.bucketState = "lowering";
             this.bucketTimer = 0;

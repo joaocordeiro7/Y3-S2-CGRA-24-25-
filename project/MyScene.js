@@ -179,11 +179,17 @@ export class MyScene extends CGFscene {
   }
 
   update(t) {
-      this.time = t;
-      this.checkKeys();
-      this.helicopter.update(t);
-      this.forest.update(t);
-      this.terrainLake.update(t); 
+    this.time = t;
+    this.checkKeys();
+    this.helicopter.update(t);
+    this.forest.update(t);
+    this.terrainLake.update(t); 
+
+    if (this.terrainLake.isWater(this.helicopter.x, this.helicopter.z)) {
+      this.helicopter.canFillBucket = true;
+    } else {
+        this.helicopter.canFillBucket = false;
+    }
   }
 
   setDefaultAppearance() {
@@ -232,8 +238,8 @@ export class MyScene extends CGFscene {
 
       //panorama
       this.panoramaTexture.bind(0);
-      this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
-      this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+      //this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+      //this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
       this.pushMatrix();
 
       // Center panorama at camera position

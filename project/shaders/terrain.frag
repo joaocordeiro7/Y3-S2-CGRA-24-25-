@@ -11,7 +11,7 @@ uniform sampler2D uMaskTexture;
 void main() {
     float maskValue = texture2D(uMaskTexture, vTextureCoord).r;
 
-    if(maskValue < 0.05) {
+    if(maskValue > 0.05) {
         // Preto puro: água
         gl_FragColor = texture2D(uWaterTexture, vTextureCoord);
     } else {

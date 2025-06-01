@@ -5,8 +5,9 @@ export class MyTerrainLake extends CGFobject {
         super(scene);
         this.size = size;
         this.segments = 64;
-        this.loaded = false; // Changed: Start as false until textures are loaded
+        this.loaded = false;
         this.texturesReady = false;
+        this.maskImageData = null; // Store mask image data for water detection
         this.initBuffers();
         this.initShader();
         this.initTextures();
@@ -50,8 +51,6 @@ export class MyTerrainLake extends CGFobject {
             }
         }
 
-        console.log(`Generated ${this.vertices.length / 3} vertices and ${this.indices.length / 3} triangles`);
-        
         this.primitiveType = this.scene.gl.TRIANGLES;
         this.initGLBuffers();
     }
@@ -59,74 +58,75 @@ export class MyTerrainLake extends CGFobject {
     initShader() {
         try {
             this.shader = new CGFshader(this.scene.gl, "shaders/terrain.vert", "shaders/terrain.frag");
-            console.log("✅ Shader loaded successfully");
         } catch (error) {
-            console.error("❌ Error loading shader:", error);
             this.shader = null;
         }
     }
 
     initTextures() {
         try {
-            console.log("🔄 Initializing textures...");
-            
-            // Create textures with load callbacks
             this.grassTexture = new CGFtexture(this.scene, 'textures/grass.jpg');
             this.waterTexture = new CGFtexture(this.scene, 'textures/water.jpg');
             this.maskTexture = new CGFtexture(this.scene, 'textures/lake_mask.png');
             
-            // Alternative approach: just wait a bit and assume they're loaded
-            // since CGF logs show they are loading successfully
+            // Load mask image data for water detection
+            this.loadMaskImageData();
+            
             setTimeout(() => {
-                console.log("✅ Textures should be loaded by now");
                 this.texturesReady = true;
                 this.loaded = true;
-            }, 2000); // 2 second delay
-            
-            // Also keep the periodic check as backup
-            this.checkTexturesLoaded();
+            }, 2000);
             
         } catch (error) {
-            console.error("❌ Error loading textures:", error);
             this.loaded = false;
         }
     }
 
-    checkTexturesLoaded() {
-        // Check if textures are loaded periodically
-        const checkInterval = setInterval(() => {
-            // CGF textures are ready when they have been loaded (check CGF's internal state)
-            const grassReady = this.grassTexture && this.grassTexture.texture !== null;
-            const waterReady = this.waterTexture && this.waterTexture.texture !== null;
-            const maskReady = this.maskTexture && this.maskTexture.texture !== null;
+    loadMaskImageData() {
+        // Create an image element to load the mask
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            // Create a canvas to extract pixel data
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = img.width;
+            canvas.height = img.height;
             
-            console.log("🔍 Checking texture readiness:", { grassReady, waterReady, maskReady });
-            
-            if (grassReady && waterReady && maskReady) {
-                console.log("✅ All textures loaded successfully");
-                this.texturesReady = true;
-                this.loaded = true;
-                clearInterval(checkInterval);
-                
-                // Debug texture info
-                console.log("🔍 Final texture status:", {
-                    grass: { id: this.grassTexture.texture, ready: true },
-                    water: { id: this.waterTexture.texture, ready: true },
-                    mask: { id: this.maskTexture.texture, ready: true }
-                });
-            }
-        }, 200); // Check every 200ms (less frequent)
+            // Draw image and get pixel data
+            ctx.drawImage(img, 0, 0);
+            this.maskImageData = ctx.getImageData(0, 0, img.width, img.height);
+            this.maskWidth = img.width;
+            this.maskHeight = img.height;
+        };
+        img.src = 'textures/lake_mask.png';
+    }
+
+    isWater(worldX, worldZ) {
+        if (!this.maskImageData) return false;
         
-        // Timeout after 10 seconds (longer timeout)
-        setTimeout(() => {
-            if (!this.texturesReady) {
-                console.warn("⚠️ Texture loading timeout - proceeding anyway");
-                // Force enable textures even if timeout occurs
-                this.texturesReady = true;
-                this.loaded = true;
-                clearInterval(checkInterval);
-            }
-        }, 10000);
+        // Convert world coordinates to texture coordinates (0-1)
+        const texX = (worldX / this.size) + 0.5;
+        const texZ = (worldZ / this.size) + 0.5;
+        
+        // Clamp to valid range
+        if (texX < 0 || texX > 1 || texZ < 0 || texZ > 1) return false;
+        
+        // Convert to pixel coordinates
+        const pixelX = Math.floor(texX * this.maskWidth);
+        const pixelY = Math.floor(texZ * this.maskHeight);
+        
+        // Get pixel data (RGBA format)
+        const index = (pixelY * this.maskWidth + pixelX) * 4;
+        const red = this.maskImageData.data[index];
+        
+        // Only white (red > 200) is water
+        return red > 200;
+    }
+
+    // Get water level at position (always 0 for flat lake)
+    getWaterLevel(worldX, worldZ) {
+        return this.isWater(worldX, worldZ) ? 0 : null;
     }
 
     update(time) {
@@ -136,50 +136,33 @@ export class MyTerrainLake extends CGFobject {
                     uTime: time || 0
                 });
             } catch (error) {
-                // Silently handle shader errors during loading
+                // Silent error handling
             }
         }
     }
 
     display() {
-        if (!this.shader) {
-            console.warn("⚠️ Shader not available");
-            return;
-        }
-
-        if (!this.texturesReady) {
-            // Skip rendering until textures are ready
+        if (!this.shader || !this.texturesReady) {
             return;
         }
 
         try {
-            const gl = this.scene.gl;
-            
-            // Activate custom shader
             this.scene.setActiveShader(this.shader);
 
-            // Bind textures using CGF's method instead of manual binding
             this.grassTexture.bind(0);
             this.waterTexture.bind(1);
             this.maskTexture.bind(2);
 
-            // Set shader uniforms
             this.shader.setUniformsValues({
                 uGrassTexture: 0,
                 uWaterTexture: 1,
                 uMaskTexture: 2
             });
 
-            console.log("🎨 Rendering terrain with textures bound");
-
-            // Render the terrain
             super.display();
-
-            // Restore default shader
             this.scene.setActiveShader(this.scene.defaultShader);
             
         } catch (error) {
-            console.error("❌ Error in terrain display:", error);
             this.scene.setActiveShader(this.scene.defaultShader);
         }
     }
