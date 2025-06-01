@@ -73,7 +73,7 @@ export class MyHeli extends CGFobject {
         this.bucketAppearance.setDiffuse(1.0, 1.0, 1.0, 1.0);
         this.bucketAppearance.setSpecular(0.1, 0.1, 0.1, 1.0);
         this.bucketAppearance.setShininess(10.0);
-        this.bucketAppearance.setTexture(this.helicetexture);
+
 
         this.bucketState = "idle";
         this.bucketY = -2;
@@ -364,13 +364,13 @@ export class MyHeli extends CGFobject {
         this.scene.popMatrix();
         // Balde de água
         
-        if (
-            ["flying", "landing", "takingOff"].includes(this.scene.helicopter.state) &&
+        if (["flying", "landing", "takingOff"].includes(this.scene.helicopter.state) &&
             this.scene.helicopter.y > this.scene.building.centralHeight * 5 + this.offset + 3
-            ) {
+        ) {
             this.scene.pushMatrix();
             this.scene.rotate(-Math.PI/2, 1, 0, 0);
             this.scene.translate(0, 0, this.bucketY);
+            this.helicetexture.bind();
             this.bucketAppearance.apply(); // Use appearance instead of .bind()
             this.bucket.display();
             this.scene.popMatrix();
