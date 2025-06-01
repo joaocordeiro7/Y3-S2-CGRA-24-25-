@@ -61,10 +61,17 @@ export class MyHeli extends CGFobject {
 
 
         this.heliMaterial = new CGFappearance(scene);
-        this.heliMaterial.setAmbient(0.2, 0.2, 0.2, 1.0);
+        this.heliMaterial.setAmbient(1, 1, 1, 1.0);
         this.heliMaterial.setDiffuse(1.0, 1.0, 1.0, 1.0);
         this.heliMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
         this.heliMaterial.setShininess(10.0);
+
+        this.bucketAppearance = new CGFappearance(scene);
+        this.bucketAppearance.setAmbient(1, 1,1, 1.0);
+        this.bucketAppearance.setDiffuse(1.0, 1.0, 1.0, 1.0);
+        this.bucketAppearance.setSpecular(0.1, 0.1, 0.1, 1.0);
+        this.bucketAppearance.setShininess(10.0);
+        this.bucketAppearance.setTexture(this.helicetexture);
 
         this.bucketState = "idle";
         this.bucketY = -2;
@@ -357,7 +364,7 @@ export class MyHeli extends CGFobject {
         this.scene.pushMatrix();
         this.scene.rotate(-Math.PI/2, 1, 0, 0);
         this.scene.translate(0, 0, this.bucketY);
-        this.helicetexture.bind(); 
+        this.bucketAppearance.apply(); // Use appearance instead of .bind()
         this.bucket.display();
         this.scene.popMatrix();
 
